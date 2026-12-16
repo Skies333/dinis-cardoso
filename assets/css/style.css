@@ -1726,3 +1726,23 @@ html{scrollbar-color:rgba(0,0,0,.16) #fff}
 @media (max-width:600px){.wa{padding:60px 12px 16px}.wa-bar{left:10px;right:10px;justify-content:space-between}.wa-e{width:36px;height:36px}.wa-e span{font-size:23px}.wa-msg,.wa-reply{max-width:94%;font-size:14.5px}}
 @media (prefers-reduced-motion:reduce){.js .wa .wa-bar,.js .wa .wa-e span{opacity:1;transform:none;transition:none}.wa-typing i,.wa-react.pop,.wa.replied .wa-reply{animation:none}}
 .wa-reply{margin-left:0;background:#fff;border-radius:4px 16px 16px 16px}.wa-reply .wa-time svg{display:none}
+/* WhatsApp v2: mais fiel */
+.wa{background-color:#efeae2;background-image:radial-gradient(rgba(84,64,40,.07) 1.2px,transparent 1.4px),radial-gradient(rgba(84,64,40,.05) 1px,transparent 1.2px);background-size:22px 22px,22px 22px;background-position:0 0,11px 11px;padding:70px 16px 20px}
+.wa-bar{top:12px;left:12px;gap:0;padding:4px 6px;box-shadow:0 6px 18px rgba(11,20,26,.16),0 0 1px rgba(11,20,26,.2)}
+.wa-e{width:42px;height:42px}
+.wa-e span{font-size:27px}
+.wa-e.on{background:#e8e8e8}
+.wa-plus{display:grid;place-items:center;width:34px;height:34px;margin:4px 2px 4px 4px;border-radius:50%;background:#f0f2f5;color:#54656f}
+.wa-msg,.wa-reply{border-radius:0 10px 10px 10px;padding:6px 9px 20px;box-shadow:0 1px .5px rgba(11,20,26,.13);font-size:15px;color:#111b21}
+.wa-msg::before,.wa-reply::before{content:"";position:absolute;top:0;left:-8px;width:8px;height:13px;background:#fff;clip-path:polygon(100% 0,0 0,100% 100%)}
+.wa-reply::before{display:none}
+.wa-reply{border-radius:10px;margin-top:20px}
+.wa-name{color:#1fa855;font-size:13px;font-weight:600}
+.wa-time{color:#667781;font-size:11px;bottom:4px;right:8px}
+.wa-msg,.wa-reply,.wa-typing{margin-left:8px}
+.wa-react{left:10px;bottom:-16px;height:28px;min-width:32px;border:2px solid #efeae2;box-shadow:0 1px 2px rgba(11,20,26,.18);font-size:16px}
+.wa-typing{border-radius:10px;margin-top:22px}
+@media (max-width:600px){.wa-bar{left:8px;right:8px;padding:3px 4px}.wa-e{width:36px;height:36px}.wa-e span{font-size:23px}.wa-plus{width:30px;height:30px;margin-left:2px}}
+.wa-e:focus-visible span,.js .wa.in .wa-e:focus-visible span{transform:none}
+@media (hover:none){.wa-e:hover span,.js .wa.in .wa-e:hover span{transform:none}}
+.wa-e:focus:not(:focus-visible){outline:none}
