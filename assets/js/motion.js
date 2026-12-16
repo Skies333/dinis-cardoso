@@ -129,3 +129,19 @@
   }
 
 })();
+
+/* Esconde o seletor PT/EN depois de descer; volta a aparecer junto ao topo */
+(function () {
+  var lt = document.querySelector('.lang-toggle');
+  if (!lt) return;
+  var on = false, tick = false;
+  lt.addEventListener('animationend', function () { lt.classList.add('lt-ready'); });
+  setTimeout(function () { lt.classList.add('lt-ready'); }, 1600);
+  function upd() {
+    tick = false;
+    var away = scrollY > 160;
+    if (away !== on) { on = away; lt.classList.toggle('lt-away', away); }
+  }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();

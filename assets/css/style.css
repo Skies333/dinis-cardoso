@@ -1669,3 +1669,7 @@ html{scrollbar-color:rgba(0,0,0,.16) #fff}
 .footer a.brand,.footer a.brand:hover{background:none}
 .result .no b{background:var(--blue);color:#fff}
 .postit-blue .smile path{stroke:#fff}
+/* PT/EN esconde ao descer */
+.js .lang-toggle.lt-ready{animation:none}
+.lang-toggle{transition:opacity .45s var(--ease),transform .55s var(--ease)}
+.js .lang-toggle.lt-away{animation:none;opacity:0;transform:translateY(-14px) scale(.94);pointer-events:none}
