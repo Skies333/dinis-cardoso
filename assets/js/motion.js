@@ -145,3 +145,16 @@
   addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 })();
+
+/* Emojis: toque mostra a legenda no telemóvel */
+(function () {
+  var items = document.querySelectorAll('.emo-i');
+  items.forEach(function (el) {
+    el.addEventListener('click', function () {
+      var was = el.classList.contains('tap');
+      items.forEach(function (o) { o.classList.remove('tap'); });
+      if (!was) el.classList.add('tap');
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.emo-i')) items.forEach(function (o) { o.classList.remove('tap'); }); });
+})();
