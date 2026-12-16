@@ -146,15 +146,30 @@
   upd();
 })();
 
-/* Emojis: toque mostra a legenda no telemóvel */
+/* Reações estilo WhatsApp */
 (function () {
-  var items = document.querySelectorAll('.emo-i');
-  items.forEach(function (el) {
-    el.addEventListener('click', function () {
-      var was = el.classList.contains('tap');
-      items.forEach(function (o) { o.classList.remove('tap'); });
-      if (!was) el.classList.add('tap');
+  var now = new Date(), hh = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+  document.querySelectorAll('.wa').forEach(function (w) {
+    w.querySelectorAll('.wa-time').forEach(function (t) { t.firstChild.nodeValue = hh + (t.children.length ? ' ' : ''); });
+    var react = w.querySelector('.wa-react'), reply = w.querySelector('.wa-reply p');
+    var btns = w.querySelectorAll('.wa-e'), timer, key = w.getAttribute('data-key'), cur = -1;
+    function set(i, instant) {
+      clearTimeout(timer);
+      btns.forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-i') === i); b.setAttribute('aria-pressed', +b.getAttribute('data-i') === i); });
+      cur = i;
+      if (i < 0) { w.classList.remove('has', 'typing', 'replied'); try { localStorage.removeItem(key); } catch (e) {} return; }
+      react.textContent = btns[i].textContent;
+      w.classList.add('has');
+      react.classList.remove('pop'); void react.offsetWidth; if (!instant) react.classList.add('pop');
+      reply.textContent = w.querySelector('template[data-i="' + i + '"]').innerHTML.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'");
+      try { localStorage.setItem(key, i); } catch (e) {}
+      if (instant) { w.classList.add('replied'); return; }
+      w.classList.remove('replied'); w.classList.add('typing');
+      timer = setTimeout(function () { w.classList.remove('typing'); w.classList.add('replied'); }, 900);
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { var i = +b.getAttribute('data-i'); set(i === cur ? -1 : i, false); });
     });
+    try { var saved = localStorage.getItem(key); if (saved !== null && btns[+saved]) set(+saved, true); } catch (e) {}
   });
-  document.addEventListener('click', function (e) { if (!e.target.closest('.emo-i')) items.forEach(function (o) { o.classList.remove('tap'); }); });
 })();

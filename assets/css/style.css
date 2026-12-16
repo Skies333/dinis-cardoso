@@ -1692,3 +1692,37 @@ html{scrollbar-color:rgba(0,0,0,.16) #fff}
 .emo-i{width:50px;height:50px;border-radius:15px}
 .emo-i b{font-size:25px}
 .emo-i:hover small,.emo-i:focus-visible small,.emo-i.tap small{transform:translate(-50%,0) rotate(6deg) scale(.93)}
+/* Reações estilo WhatsApp */
+.wa{position:relative;margin:28px 0 8px;padding:64px 18px 18px;border-radius:24px;background:#f1efe9;background-image:radial-gradient(rgba(23,23,23,.05) 1px,transparent 1.2px);background-size:14px 14px;max-width:520px}
+.wa-cv{margin:4px 0 18px;max-width:none}
+.wa-bar{position:absolute;top:12px;left:14px;display:flex;gap:2px;padding:5px 6px;border-radius:999px;background:#fff;box-shadow:0 8px 22px rgba(23,23,23,.12),0 1px 2px rgba(23,23,23,.06);z-index:2}
+.wa-e{position:relative;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;cursor:pointer;padding:0;transition:background .2s}
+.wa-e span{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:25px;line-height:1;display:block;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.wa-e:hover span,.wa-e:focus-visible span{transform:scale(1.35) translateY(-5px)}
+.wa-e:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.wa-e.on{background:#e9e9ee}
+.wa-msg,.wa-reply{position:relative;width:fit-content;max-width:88%;padding:8px 12px 20px;border-radius:4px 16px 16px 16px;background:#fff;box-shadow:0 1px 1.5px rgba(23,23,23,.13);font-size:15px;line-height:1.45;color:var(--ink)}
+.wa-msg p,.wa-reply p{margin:0;padding-right:44px}
+.wa-name{display:block;font-size:12.5px;font-weight:700;color:var(--blue);margin-bottom:1px}
+.wa-time{position:absolute;right:10px;bottom:5px;display:inline-flex;align-items:center;gap:3px;font-size:11px;color:#8a8a8f}
+.wa-time svg{color:#53bdeb}
+.wa-react{position:absolute;left:12px;bottom:-15px;display:grid;place-items:center;min-width:30px;height:26px;padding:0 6px;border-radius:999px;background:#fff;border:2px solid #f1efe9;box-shadow:0 1px 3px rgba(23,23,23,.15);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:15px;line-height:1;transform:scale(0);transition:transform .45s cubic-bezier(.34,1.7,.64,1)}
+.wa.has .wa-react{transform:scale(1)}
+.wa-react.pop{animation:waPop .45s cubic-bezier(.34,1.7,.64,1)}
+@keyframes waPop{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.wa-typing{display:none;width:fit-content;margin-top:24px;padding:12px 14px;border-radius:4px 16px 16px 16px;background:#fff;box-shadow:0 1px 1.5px rgba(23,23,23,.13)}
+.wa-typing i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#a1a1a6;animation:waDot 1s infinite}
+.wa-typing i:nth-child(2){animation-delay:.15s}.wa-typing i:nth-child(3){animation-delay:.3s}
+@keyframes waDot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.wa.typing .wa-typing{display:block}
+.wa-reply{display:none;margin-top:24px;border-radius:16px 4px 16px 16px;margin-left:auto;background:#e4e6ff}
+.wa.replied .wa-reply{display:block;animation:waIn .45s cubic-bezier(.22,1,.36,1)}
+@keyframes waIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.js .wa .wa-bar{opacity:0;transform:translateY(10px) scale(.85);transform-origin:20px 100%}
+.js .wa.in .wa-bar{opacity:1;transform:none;transition:opacity .4s ease .3s,transform .6s cubic-bezier(.34,1.56,.64,1) .3s}
+.js .wa .wa-e span{opacity:0;transform:scale(.4)}
+.js .wa.in .wa-e span{opacity:1;transform:none;transition:opacity .3s ease calc(.45s + var(--k)*.06s),transform .5s cubic-bezier(.34,1.7,.64,1) calc(.45s + var(--k)*.06s)}
+.js .wa.in .wa-e:hover span,.js .wa.in .wa-e:focus-visible span{transform:scale(1.35) translateY(-5px);transition-delay:0s}
+@media (max-width:600px){.wa{padding:60px 12px 16px}.wa-bar{left:10px;right:10px;justify-content:space-between}.wa-e{width:36px;height:36px}.wa-e span{font-size:23px}.wa-msg,.wa-reply{max-width:94%;font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){.js .wa .wa-bar,.js .wa .wa-e span{opacity:1;transform:none;transition:none}.wa-typing i,.wa-react.pop,.wa.replied .wa-reply{animation:none}}
+.wa-reply{margin-left:0;background:#fff;border-radius:4px 16px 16px 16px}.wa-reply .wa-time svg{display:none}
