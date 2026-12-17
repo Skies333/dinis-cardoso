@@ -1770,12 +1770,13 @@ html{scrollbar-color:rgba(0,0,0,.16) #fff}
 .mq-track{display:flex;flex:none;align-items:center;gap:0;margin:0;padding:0;list-style:none;animation:mq 48s linear infinite}
 .mq:hover .mq-track{animation-play-state:paused}
 .mq-i{flex:none;display:flex;align-items:center;padding:30px 44px}
-.mq-i span{font-family:var(--display);font-size:clamp(24px,2.6vw,36px);font-weight:700;letter-spacing:-.04em;line-height:1;color:#111;filter:grayscale(1);opacity:.32;transition:opacity .35s ease}
-.mq-i:hover span{opacity:1}
+.mq-i img{width:var(--logo-width);height:auto;max-width:none;filter:brightness(0);opacity:.84;transition:opacity .3s ease}
+.mq-i .conserveira{filter:grayscale(1) contrast(2);mix-blend-mode:multiply}
+.mq-i:hover img{opacity:1}
 .mq-i+.mq-i{position:relative}
 .mq-i+.mq-i:before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#111;opacity:.18}
 .mq-track+.mq-track .mq-i:first-child{position:relative}
 .mq-track+.mq-track .mq-i:first-child:before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#111;opacity:.18}
 @keyframes mq{to{transform:translateX(-100%)}}
-@media (max-width:600px){.mq-i{padding:22px 28px}.mq-track{animation-duration:36s}}
+@media (max-width:600px){.mq-i{padding:22px 28px}.mq-i img{width:calc(var(--logo-width) * .83)}.mq-track{animation-duration:36s}}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}.mq{overflow-x:auto}}
