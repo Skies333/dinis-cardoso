@@ -1,0 +1,52 @@
+name: Interior photo contact sheets
+on:
+  push:
+    branches: [photo-selection-materiais]
+permissions: {}
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: python -m pip install Pillow requests
+      - shell: python
+        run: |
+          import html,re,concurrent.futures as cf,urllib.parse as u,base64,io,json
+          from PIL import Image,ImageOps
+          import requests
+          urls=["https://delaespada.com","https://www.wewood.eu","https://www.muuto.com","https://www.hay.com","https://www.andtradition.com","https://www.gubi.com","https://www.vitra.com","https://www.fritzhansen.com","https://www.carlhansen.com","https://www.louispoulsen.com","https://flos.com","https://delightfull.eu","https://www.santacole.com","https://www.stringfurniture.com","https://www.usm.com","https://burelfactory.com","https://www.kvadrat.dk","https://viuvalamego.com","https://revigres.pt","https://www.mutina.it","https://vistaalegre.com","https://bordallopinheiro.com","https://www.areastore.com"]
+          def gather(i):
+           try:
+            r=requests.get(urls[i],timeout=13)
+            s=html.unescape(r.text.replace(r'\/','/').replace(r'\u002F','/'))
+            matches=re.findall(r"""(?:https?://|//|/|\.\./)[^'"<> \n\t()\\]{3,300}?\.(?:jpg|jpeg|webp|avif|png)(?:\?[^'"<> \n\t()\\]*)?""",s,re.I)
+            good={}
+            for m in matches:
+             url=u.urljoin(r.url,m)
+             if not url.startswith('https://') or re.search('icon|logo|favicon|sprite|flag|pixel|payment',url,re.I): continue
+             key=re.sub(r'[_-]\d{2,4}x\d*','',url.split('?')[0])
+             if key not in good:good[key]=url
+            return list(good.values())[:18]
+           except:return []
+          def thumb(x):
+           i,j,url=x
+           try:
+            r=requests.get(url,timeout=9,stream=True)
+            if not r.ok or int(r.headers.get('Content-Length',0))>10000000:return
+            im=Image.open(io.BytesIO(r.raw.read(10000000,decode_content=True)))
+            if min(im.size)<260 or im.width*im.height>35000000:return
+            im.draft('RGB',(140,100))
+            return i,j,ImageOps.fit(im.convert('RGB'),(104,72))
+           except:return
+          with cf.ThreadPoolExecutor(12) as ex:
+           sets=list(ex.map(gather,range(len(urls))))
+           for i,arr in enumerate(sets):print('LINKS',i,json.dumps(arr))
+           for a in range(0,23,5):
+            sheet=Image.new('RGB',(104*9,72*10),'#999999')
+            for item in ex.map(thumb,[(i,j,v) for i in range(a,min(a+5,23)) for j,v in enumerate(sets[i])]):
+             if item:
+              i,j,im=item
+              sheet.paste(im,(j%9*104,((i-a)*2+j//9)*72))
+            b=io.BytesIO()
+            sheet.save(b,'JPEG',quality=65)
+            print('SHEET',a,base64.b64encode(b.getvalue()).decode(),flush=True)
