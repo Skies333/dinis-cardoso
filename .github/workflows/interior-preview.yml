@@ -1,54 +1,35 @@
-name: Interior photo contact sheets
+name: Check brand cards
 on:
   push:
     branches: [photo-selection-materiais]
-permissions: {}
+permissions:
+  contents: read
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 4
     steps:
-      - run: python -m pip install Pillow requests playwright
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright
       - shell: python
         run: |
-          import html,re,concurrent.futures as cf,urllib.parse as u,base64,io,json
-          from PIL import Image,ImageOps
-          import requests
-          urls=["https://img.edilportale.com/products/BOTTI-Chandelier-Delightfull-73603-rel2c40a5e0.jpg","https://arcediorv3-assets.s3.amazonaws.com/products-images/13881/botti_suspension-12.jpg","https://www.lightology.com/img/prod/original/213388.jpg","https://img.edilportale.com/products/BOTTI-Chandelier-Delightfull-73603-rel76a4373b.jpg","https://www.accaduehome.com/images/marchi-totali/delightfull2.jpg","https://cdn.luxuo.com/2017/01/Delightful-Botti-chandelier-featured.jpg","https://img.edilportale.com/product-thumbs/2b_BOTTI-Chandelier-Delightfull-73603-rel8e07e804.jpg","https://www.miliashop.com/64324-home_default/botti-delightfull-chandelier.jpg","https://www.casadiluce.ca/cdn/shop/products/BTI-SUSP-6_800x.jpg?v=1654532962","https://www.miliashop.com/64320-home_default/botti-delightfull-chandelier.jpg","https://www.miliashop.com/64328-thickbox_default/botti-delightfull-chandelier.jpg","https://img.edilportale.com/products/BOTTI-Chandelier-Delightfull-73603-rel77b03efd.jpg","https://www.do-shop.com/cdn/shop/products/Delightfull-Dorsey-SuspensionLight-2_2000x2000.jpg?v=1665745656","https://www.do-shop.com/cdn/shop/products/Delightfull-Dorsey-SuspensionLight_1000x1000.jpg?v=1665745657","https://delightfull.eu/blog/wp-content/uploads/2016/04/delightfull_botti_01.jpg","https://www.delightfull.eu/blog/wp-content/uploads/2016/04/delightfull_botti_01.jpg"]
-          
-          sheet=Image.new("RGB",(800,800),"#888")
           from playwright.sync_api import sync_playwright
-          def convert(it):
-           i,url=it
-           if not url:return
-           try:
-            data=images[i]
-            im=ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
-            w=min(im.width,int(im.height*1.6),920)
-            out=ImageOps.fit(im,(w,round(w*0.625)),method=Image.Resampling.LANCZOS)
-            sheet.paste(out.resize((160,100)),(i%5*160,i//5*100))
-            b=io.BytesIO()
-            out.save(b,"WEBP",quality=84)
-            data=base64.b64encode(b.getvalue()).decode()
-            print('SIZE',i,w,len(data))
-            for j in range(0,len(data),7000):print("PHOTO",i,j,data[j:j+7000])
-           except Exception as e:print('ERR',i,str(e)[:120])
-          images={}
+          import base64, pathlib
           with sync_playwright() as p:
-           browser=p.chromium.launch(channel="chrome")
-           for i,url in enumerate(urls):
-            page=browser.new_page()
-            try:
-             res=page.goto(url,wait_until='domcontentloaded',timeout=12000)
-             print('RESP',i,res.status,res.headers.get('content-type'),page.title()[:60])
-             if res.ok and res.headers.get('content-type','').startswith('image'):
-              images[i]=res.body()
-              convert((i,url))
-            except Exception as e:print("FAIL",i,str(e)[:100])
-            page.close()
-           browser.close()
-          
-          b=io.BytesIO()
-          sheet.save(b,"JPEG",quality=75)
-          print("SHEET",0,base64.b64encode(b.getvalue()).decode())
-          
+            b=p.chromium.launch(channel="chrome")
+            for lang,w in [("",1350),("en/",390)]:
+              t=b.new_page(viewport={"width":w,"height":920})
+              t.route('https://**',lambda route:route.abort())
+              t.goto(pathlib.Path(lang+'materiais/index.html').resolve().as_uri())
+              t.evaluate("Promise.all(Array.from(document.querySelectorAll('.mt-card img'),i=>{i.loading='eager';return i.decode()}))")
+              assert t.locator('.mt-card img').count()==23
+              assert t.locator('.mt-grid').evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+              t.locator('.mt-card').first.scroll_into_view_if_needed()
+              t.wait_for_timeout(1200)
+              print("SHEET",w,base64.b64encode(t.locator('.mt-card').first.screenshot(type="jpeg",quality=75)).decode())
+              t.locator('[data-f=sofa]').click()
+              t.wait_for_timeout(700)
+              print("VISIBLE",w,t.locator('.mt-card:visible').count())
+              assert t.locator('.mt-card:visible').count()==6
