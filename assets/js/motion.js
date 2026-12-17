@@ -173,3 +173,19 @@
     try { var saved = localStorage.getItem(key); if (saved !== null && btns[+saved]) set(+saved, true); } catch (e) {}
   });
 })();
+
+/* Design de Interiores: abrir/fechar marcas de referência */
+(function () {
+  document.querySelectorAll('.svc.has-ref').forEach(function (card) {
+    var btn = card.querySelector('.svc-ref-btn'), panel = card.querySelector('.svc-ref'), x = card.querySelector('.svc-ref-x');
+    panel.querySelectorAll('li').forEach(function (li, i) { li.style.setProperty('--i', i); });
+    function set(open) {
+      card.classList.toggle('ref-open', open);
+      btn.setAttribute('aria-expanded', open); panel.setAttribute('aria-hidden', !open);
+      (open ? x : btn).focus({ preventScroll: true });
+    }
+    btn.addEventListener('click', function () { set(true); });
+    x.addEventListener('click', function () { set(false); });
+    card.addEventListener('keydown', function (e) { if (e.key === 'Escape' && card.classList.contains('ref-open')) set(false); });
+  });
+})();

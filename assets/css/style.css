@@ -1780,3 +1780,20 @@ html{scrollbar-color:rgba(0,0,0,.16) #fff}
 @keyframes mq{to{transform:translateX(-100%)}}
 @media (max-width:600px){.mq-i{padding:22px 28px}.mq-i img{width:calc(var(--logo-width) * .83)}.mq-track{animation-duration:36s}}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}.mq{overflow-x:auto}}
+/* Design de Interiores: botão de marcas de referência */
+.svc.has-ref{position:relative;overflow:hidden}
+.svc-ref-btn{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12.5px/1 var(--body,Inter),sans-serif;color:var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.svc-ref-btn svg{transition:transform .35s var(--ease)}
+.svc-ref-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.svc-ref-btn:hover svg{transform:translate(2px,-2px)}
+.svc-ref{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:20px 22px;background:var(--blue);color:#fff;border-radius:inherit;clip-path:circle(0% at 12% 88%);transition:clip-path .6s cubic-bezier(.65,0,.35,1);visibility:hidden}
+.svc.ref-open .svc-ref{clip-path:circle(150% at 12% 88%);visibility:visible}
+.svc-ref-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.svc-ref-top b{font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em}
+.svc-ref-x{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;transition:background .25s,transform .35s var(--ease)}
+.svc-ref-x:hover{background:rgba(255,255,255,.28);transform:rotate(90deg)}
+.svc-ref ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.svc-ref li{padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .4s var(--ease)}
+.svc.ref-open .svc-ref li{opacity:1;transform:none}
+.svc.ref-open .svc-ref li:nth-child(n){transition-delay:calc(.25s + var(--i,0) * .03s)}
+@media (prefers-reduced-motion:reduce){.svc-ref{transition:none}.svc-ref li{transition:none}}
