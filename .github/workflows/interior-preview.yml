@@ -14,20 +14,21 @@ jobs:
           import html,re,concurrent.futures as cf,urllib.parse as u,base64,io,json
           from PIL import Image,ImageOps
           import requests
-          urls=["https://delaespada.com","https://www.wewood.eu","https://www.muuto.com","https://www.hay.com","https://www.andtradition.com","https://www.gubi.com","https://www.vitra.com","https://www.fritzhansen.com","https://www.carlhansen.com","https://www.louispoulsen.com","https://flos.com","https://delightfull.eu","https://www.santacole.com","https://www.stringfurniture.com","https://www.usm.com","https://burelfactory.com","https://www.kvadrat.dk","https://viuvalamego.com","https://revigres.pt","https://www.mutina.it","https://vistaalegre.com","https://bordallopinheiro.com","https://www.areastore.com"]
+          urls=["https://www.andtradition.com/collections","https://wp.andtradition.com/wp-json/wp/v2/media?per_page=80","https://www.vitra.com/en-us/home","https://www.vitra.com/en-gb/home","https://flos.com/en/us/","https://delightfull.eu/en/","https://www.delightfull.eu/en/","https://delightfull.eu/blog/","https://www.stringfurniture.com/en","https://stringfurniture.com/","https://www.kvadrat.dk/en","https://www.kvadrat.dk/en/projects","https://www.viuvalamego.com/","https://viuvalamego.com/en/","https://www.viuvalamego.com/en/","https://www.usm.com/en/","https://www.carlhansen.com/en/en","https://www.santacole.com/en/","https://www.andtradition.com/","https://flos.com/en/gb/"]
           def gather(i):
            try:
-            r=requests.get(urls[i],timeout=13)
+            r=requests.get(urls[i],timeout=12,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"})
             s=html.unescape(r.text.replace(r'\/','/').replace(r'\u002F','/'))
             matches=re.findall(r"""(?:https?://|//|/|\.\./)[^'"<> \n\t()\\]{3,300}?\.(?:jpg|jpeg|webp|avif|png)(?:\?[^'"<> \n\t()\\]*)?""",s,re.I)
+            print("INFO",i,r.status_code,r.url,len(s),len(matches),re.findall('<img[^>]*>',s)[:2].__str__()[:380],s[:100].replace('\n',' '))
             good={}
             for m in matches:
              url=u.urljoin(r.url,m)
              if not url.startswith('https://') or re.search('icon|logo|favicon|sprite|flag|pixel|payment',url,re.I): continue
              key=re.sub(r'[_-]\d{2,4}x\d*','',url.split('?')[0])
              if key not in good:good[key]=url
-            return list(good.values())[:18]
-           except:return []
+            return list(good.values())[18:36] if i in (4,16,17,19) else list(good.values())[:18]
+           except Exception as e:print('ERR',i,str(e)[:150]);return []
           def thumb(x):
            i,j,url=x
            try:
@@ -41,7 +42,7 @@ jobs:
           with cf.ThreadPoolExecutor(12) as ex:
            sets=list(ex.map(gather,range(len(urls))))
            for i,arr in enumerate(sets):print('LINKS',i,json.dumps(arr))
-           for a in range(0,23,5):
+           for a in range(0,20,5):
             sheet=Image.new('RGB',(104*9,72*10),'#999999')
             for item in ex.map(thumb,[(i,j,v) for i in range(a,min(a+5,23)) for j,v in enumerate(sets[i])]):
              if item:
