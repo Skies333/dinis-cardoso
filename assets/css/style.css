@@ -1746,3 +1746,20 @@ html{scrollbar-color:rgba(0,0,0,.16) #fff}
 .wa-e:focus-visible span,.js .wa.in .wa-e:focus-visible span{transform:none}
 @media (hover:none){.wa-e:hover span,.js .wa.in .wa-e:hover span{transform:none}}
 .wa-e:focus:not(:focus-visible){outline:none}
+/* Marcas com que me identifico */
+.br-grp{margin-top:34px}
+.br-grp+.br-grp{margin-top:44px}
+.br-label{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.br-label:before{content:"";width:22px;height:2px;border-radius:2px;background:var(--blue)}
+.br-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.br-card{position:relative;display:flex;flex-direction:column;min-height:190px;padding:22px 22px 20px;border-radius:22px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .4s}
+.br-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,23,40,.09);border-color:transparent}
+.br-meta{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.br-name{display:block;margin:auto 0 8px;padding-top:26px;font-family:var(--display);font-size:clamp(26px,2.4vw,34px);font-weight:600;letter-spacing:-.035em;line-height:1;color:var(--ink);transition:transform .5s var(--ease)}
+.br-card:hover .br-name{transform:translateX(4px)}
+.br-card p{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.br-card.br-blue{background:var(--blue);border-color:var(--blue)}
+.br-card.br-blue .br-name{color:#fff}
+.br-card.br-blue .br-meta,.br-card.br-blue p{color:rgba(255,255,255,.78)}
+@media (max-width:1000px){.br-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.br-grid{grid-template-columns:1fr}.br-card{min-height:0}.br-name{padding-top:18px}}
