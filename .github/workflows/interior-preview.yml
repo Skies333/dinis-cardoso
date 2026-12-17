@@ -14,40 +14,27 @@ jobs:
           import html,re,concurrent.futures as cf,urllib.parse as u,base64,io,json
           from PIL import Image,ImageOps
           import requests
-          urls=["https://www.andtradition.com/journal/introducing-margas","https://www.andtradition.com/products/cloud-ln3-2?variant=1","https://www.vitra.com/en-pt/inspirations","https://www.vitra.com/en-us/inspirations","https://professional.flos.com/en-US/us/projects/projects-apartment-with-a-view/","https://professional.flos.com/en/global/projects/projects-casa-bm/","https://delightfull.eu/en/projects/neutral-modern-home-in-milan/","https://delightfull.eu/en/projects/majestic-contemporary-villa-in-viana-do-castelo/","https://www.stringfurniture.com/en/series/system/combinations/living-room/living-room-d-white-white?market=nz","https://www.stringfurniture.com/en/series/system/combinations/living-room/living-room-d-white-oak?market=sk","https://www.kvadrat.dk/fr/projets/villa-amsterdam","https://www.kvadrat.dk/en/projects/atelier-zhang-dawei-enlightened-living","https://www.viuvalamego.com/en/contacts/contact-us/","https://www.viuvalamego.com/en/projects/"]
-          def gather(i):
+          urls=["https://delaespada.com/cdn/shop/files/Simon_Friends_Exhibition_by_De_La_Espada_Atelier_002_photo_by_Yuki_Sugiura.jpg?v=1796055296&width=3000","https://images.squarespace-cdn.com/content/v1/5411b34ee4b0aa818cc870ab/de9895ca-82c2-4489-90dd-d72775409aa1/Final+NIDO+LOUNGE+%2B+BOWIE+3+LUG+01.jpg","https://www.muuto.com/cdn-cgi/image/width=1500,quality=85,format=auto/globalassets/content-media/images/01.-lifestyle-images/september-26/contra-floor-lamp-outline-soft-3-seater-clay-12-polished-alu-verso-rug-pale-green-warm-brown-soft-low-res.jpg","https://www.hay.com/globalassets/blocks/brandsite/product-block/tables/aat-10-black-linoleum-black-frame_aac-21_sense-cognac-black-base_coffee-s-light-yellow2.jpg?w=960","https://wp.andtradition.com/wp-content/uploads/2026/12/2025.06.12_Kaipuu_On_The_Reef_0049_LO-RES.jpg","https://media.umbraco.io/gubi-com/gamfwjt2/05.jpg","https://static.vitra.com/media-resized/u1_XzScT4Pc2VDRITTiYGgi7nNVFJ1G5dDJmwHHsfRs/fill/750/0/ce/0/aHR0cDovL3ZpdHJhLWZyb250ZW5kLWluZ3Jlc3Mtc3RhdGljLXNraXBwZXI6OTk5OS9tZWRpYS9hc3NldC8xMDEwMDEwMy9zdG9yYWdlL3ZfZnVsbGJsZWVkXzE0NDB4Lzk0NjM5OTIwLmpwZw.jpg","https://link.assetfile.io/28w042ItgnorrvuwlLlsx4/FH_Lissoni+Sofa_PL113S_Moss_0018_PK63A_Marble_Grey-Brown_Egg_3316_Grace_Black_low.jpg","https://res.cloudinary.com/dfwzl0ito/image/fetch/c_scale,w_750,f_auto/https%3A%2F%2Fadmincms.carlhansen.com%2Fglobalassets%2Ffront-page%2Fupdates-nov.-2026%2Fholiday-season_accessories.jpg","https://content.louispoulsen.com/globalassets/3.-catalogue-private/table/ph-11-portable/ss26-ph-1-1-portable-chrome-him-sofa-03.jpeg?maxwidth=1200","https://flos-assets.imgix.net/Projects-Flos-Casa_BM-Perugia-2026-003A.jpg","https://delightfull.eu/blog/wp-content/uploads/2016/04/delightfull_botti_01.jpg","https://www.santacole.com/wp-content/uploads/2026/05/design_editions.jpg","https://commerce-services.bindgarn.com/media/norce/b3c007a0-34ba-40e4-922c-e17fa8215c57?format=webp&quality=80%3Fw%3D800&quality=90","https://usm.kontainer.com/cdn/5FPGqLz/usm-living.jpg","https://burelfactory.com/cdn/shop/files/paineis_sala_edit_montanha.webp?v=1789752033&width=960","https://kvadrat-imageresizer.azureedge.net/iri/2A44FC87-B505-46FA-8D43B7D8A021C2C3?cachebust=0","https://www.viuvalamego.com/xms/img/1500x/8f8d5/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9sU203WnVuWko3U3NOam43dXJaRk1aL1BaRk1aMUxxdHp0ZGty.webp","https://revigres-production.fra1.digitaloceanspaces.com/2026/11/17761/conversions/Origin-Bone-120x120-IN_OUT-Amb01-v1-large.jpg","https://www.mutina.it/media/immagini/6372_n_interiors.jpg","https://us.vistaalegre.com/dw/image/v2/BMJK_PRD/on/demandware.static/-/Sites-va_us-Library/default/dwed5cd969/homepage/20260924/brigderton-banner.PNG","https://us.bordallopinheiro.com/dw/image/v2/BKNC_PRD/on/demandware.static/-/Sites-bordallo_us-Library/default/dw58d89f84/Ambientes/Natal/azevinho_1440px.png","https://cdn.shopify.com/s/files/1/0509/2297/9503/files/areastore_share_00118553-ff66-48e2-af45-b5e52fbced20.jpg?v=1733734094","https://www.viuvalamego.com/xms/img/1500x/b9269/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS93N1NGMWgtSlpKMWh1LU03am5NdTMxWHUzWjFobkZTbTFrUmo3ajFLblMtTTdtMURNSzdqTW5TMS1NMW5qbVoxaG5GU20xeGwxNHk0ei93N1NGMWgtSlpKMWgyQXBiLmxwMnYxWDJ2aDFobFh3YTFrUmo3ajFLblMtTTdtMURNSzdqTW5TMS1NMW5qbVpzNHk0ejF4bDF5NHRka3I.webp","https://www.viuvalamego.com/xms/img/1900x/5c291/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9WcXRlajdTRjFibk1aSlovNDR5Vnp5czduTVpKWnNSanVtU3NveUxzWVMwdHp0ZGty.webp","https://www.viuvalamego.com/xms/img/1500x/a9318/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9RNHR2UzduanMtU3NYTW0walpzd203WktaanMtanNoblNTTW5qL3pTTFE0NFEwMW96TG8xNjR6VDFRMDBxMVNRcVQwVG82S1N5NXR6dGRrcg.webp","https://www.viuvalamego.com/xms/img/1500x/8e431/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS96NjR0VVptWnMtam1zVWpublNNam0veXk0cXR6dGRrcg.webp","https://www.viuvalamego.com/xms/img/1500x/2297b/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS96Nkx0c1BaRmsvUFpGa3NnakRac2FTLVNzaFJTSlNaUnR6dGRrcg.webp","https://www.viuvalamego.com/xms/img/1500x/f5c6d/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS96NnF0c2VqN1NGc1V1bk1qczlqWkRNbTdaL2VVdW5NajlqWkRNbTdaMTRRdHp0ZGty.webp","https://www.viuvalamego.com/xms/img/1500x/513fb/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS96Nm90ZWo3U0ZzOW5aS1IvOW5aS1Jzdlotbk0tc2g3U0ZNU25zNXFzUHVNRkZadTNTcy1Tc1hadTBNU25zQVNLUzMwblNzNHk0NnR6dGRrcg.webp","https://kvadrat-imageresizer.azureedge.net/iri/A10E1A55-76B2-40E7-ACE1AE410DF9E4BF?cachebust=0","https://kvadrat-imageresizer.azureedge.net/iri/3263BD7C-887F-4F72-8B343F218ED402E8?cachebust=0","https://res.cloudinary.com/artek/image/upload/s--Hxm16sof--/f_auto/w_1200/v1729621406/helsinki/string-system-livingroom-beige_landscape_web.jpg","https://www.hay.com/globalassets/blocks/brandsite/product-block/tables/aat-10-black-linoleum-black-frame_aac-21_sense-cognac-black-base_coffee-s-light-yellow2.jpg?w=350","https://static.vitra.com/media/asset/9335017/storage/v_fullbleed_1440x/86108616.jpg"]
+          
+          sheet=Image.new("RGB",(800,800),"#888")
+          def convert(it):
+           i,url=it
+           if not url:return
            try:
-            r=requests.get(urls[i],timeout=12,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"})
-            s=html.unescape(r.text.replace(r'\/','/').replace(r'\u002F','/'))
-            matches=re.findall(r"""(?:https?://|//|/|\.\./)[^'"<> \n\t()\\]{3,300}?\.(?:jpg|jpeg|webp|avif|png)(?:\?[^'"<> \n\t()\\]*)?""",s,re.I)
-            print("INFO",i,r.status_code,r.url,len(s),len(matches),re.findall('<img[^>]*>',s)[:2].__str__()[:380],s[:100].replace('\n',' '))
-            good={}
-            for m in matches:
-             url=u.urljoin(r.url,m)
-             if not url.startswith('https://') or re.search('icon|logo|favicon|sprite|flag|pixel|payment',url,re.I): continue
-             key=re.sub(r'[_-]\d{2,4}x\d*','',url.split('?')[0])
-             if key not in good:good[key]=url
-            return list(good.values())[18:36] if False else list(good.values())[:18]
-           except Exception as e:print('ERR',i,str(e)[:150]);return []
-          def thumb(x):
-           i,j,url=x
-           try:
-            r=requests.get(url,timeout=9,stream=True)
-            if not r.ok or int(r.headers.get('Content-Length',0))>10000000:return
-            im=Image.open(io.BytesIO(r.raw.read(10000000,decode_content=True)))
-            if min(im.size)<260 or im.width*im.height>35000000:return
-            im.draft('RGB',(140,100))
-            return i,j,ImageOps.fit(im.convert('RGB'),(104,72))
-           except:return
-          with cf.ThreadPoolExecutor(12) as ex:
-           sets=list(ex.map(gather,range(len(urls))))
-           for i,arr in enumerate(sets):print('LINKS',i,json.dumps(arr))
-           for a in range(0,14,5):
-            sheet=Image.new('RGB',(104*9,72*10),'#999999')
-            for item in ex.map(thumb,[(i,j,v) for i in range(a,min(a+5,23)) for j,v in enumerate(sets[i])]):
-             if item:
-              i,j,im=item
-              sheet.paste(im,(j%9*104,((i-a)*2+j//9)*72))
+            r=requests.get(url,timeout=22)
+            im=ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert("RGB")
+            w=min(im.width,int(im.height*1.6),920)
+            out=ImageOps.fit(im,(w,round(w*0.625)),method=Image.Resampling.LANCZOS)
+            sheet.paste(out.resize((160,100)),(i%5*160,i//5*100))
             b=io.BytesIO()
-            sheet.save(b,'JPEG',quality=65)
-            print('SHEET',a,base64.b64encode(b.getvalue()).decode(),flush=True)
+            out.save(b,"WEBP",quality=84)
+            data=base64.b64encode(b.getvalue()).decode()
+            print('SIZE',i,w,len(data))
+            for j in range(0,len(data),7000):print("PHOTO",i,j,data[j:j+7000])
+           except Exception as e:print('ERR',i,str(e)[:120])
+          with cf.ThreadPoolExecutor(6) as ex:list(ex.map(convert,enumerate(urls)))
+          
+          b=io.BytesIO()
+          sheet.save(b,"JPEG",quality=75)
+          print("SHEET",0,base64.b64encode(b.getvalue()).decode())
+          
