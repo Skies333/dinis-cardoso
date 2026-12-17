@@ -1825,3 +1825,13 @@ a.svc-ref-btn{text-decoration:none}
 .mt-page .filter.on .mt-ic{opacity:1}
 .mt-cat{display:inline-flex;align-items:center;gap:6px}
 .mt-cat .mt-ic{width:14px;height:14px;flex:none}
+/* Nível de preço */
+.mt-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.mt-foot .mt-meta{margin-top:0}
+.mt-price{display:inline-flex;gap:1px;font-family:var(--display);font-size:14px;font-weight:700;letter-spacing:0;font-style:normal}
+.mt-price i{font-style:normal;color:#d6d6dc}
+.mt-price i.on{color:var(--blue)}
+.mt-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:16px 0 0;font-size:13.5px;color:var(--muted)}
+.mt-legend .mt-price{padding:4px 9px;border-radius:999px;background:#f3f3f6}
+.mt-legend .mt-price+*{margin-right:6px}
+.mt-legend small{flex-basis:100%;font-size:12px;color:#9a9aa2}
