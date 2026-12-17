@@ -174,18 +174,20 @@
   });
 })();
 
-/* Design de Interiores: abrir/fechar marcas de referência */
+/* Marcas favoritas: filtros por categoria */
 (function () {
-  document.querySelectorAll('.svc.has-ref').forEach(function (card) {
-    var btn = card.querySelector('.svc-ref-btn'), panel = card.querySelector('.svc-ref'), x = card.querySelector('.svc-ref-x');
-    panel.querySelectorAll('li').forEach(function (li, i) { li.style.setProperty('--i', i); });
-    function set(open) {
-      card.classList.toggle('ref-open', open);
-      btn.setAttribute('aria-expanded', open); panel.setAttribute('aria-hidden', !open);
-      (open ? x : btn).focus({ preventScroll: true });
-    }
-    btn.addEventListener('click', function () { set(true); });
-    x.addEventListener('click', function () { set(false); });
-    card.addEventListener('keydown', function (e) { if (e.key === 'Escape' && card.classList.contains('ref-open')) set(false); });
+  var page = document.querySelector('.mt-page');
+  if (!page) return;
+  var btns = page.querySelectorAll('.filter'), cards = page.querySelectorAll('.mt-card');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      btns.forEach(function (o) { var on = o === b; o.classList.toggle('on', on); o.setAttribute('aria-pressed', on); });
+      cards.forEach(function (c) {
+        var show = f === 'all' || c.getAttribute('data-c') === f;
+        c.hidden = !show;
+        if (show) { c.classList.remove('mt-pop'); void c.offsetWidth; c.classList.add('mt-pop'); }
+      });
+    });
   });
 })();
