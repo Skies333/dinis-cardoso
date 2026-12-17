@@ -1818,3 +1818,10 @@ a.svc-ref-btn{text-decoration:none}
 @media (max-width:1000px){.mt-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.mt-grid{grid-template-columns:1fr}.mt-card{min-height:0}.mt-intro{font-size:16px}}
 .mt-page .p-head{display:block}.mt-page .p-head h1{margin:0}
+/* Ícones das categorias */
+.mt-page .filter{display:inline-flex;align-items:center;gap:8px}
+.mt-page .filter .mt-ic{width:17px;height:17px;flex:none;opacity:.75;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.mt-page .filter:hover .mt-ic{transform:scale(1.15) rotate(-6deg);opacity:1}
+.mt-page .filter.on .mt-ic{opacity:1}
+.mt-cat{display:inline-flex;align-items:center;gap:6px}
+.mt-cat .mt-ic{width:14px;height:14px;flex:none}
