@@ -8,22 +8,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - run: python -m pip install Pillow requests
+      - run: python -m pip install Pillow requests playwright
       - shell: python
         run: |
           import html,re,concurrent.futures as cf,urllib.parse as u,base64,io,json
           from PIL import Image,ImageOps
           import requests
-          urls=["https://wp.andtradition.com/wp-content/uploads/2026/12/2025.06.12_Kaipuu_On_The_Reef_0049_LO-RES.jpg","https://wp.andtradition.com/wp-content/uploads/2026/12/2025.06.12_Kaipuu_On_The_Reef_0049_LO-RES-e1796809885650.jpg","https://wp.andtradition.com/wp-content/uploads/2026/12/2025.06.12_Kaipuu_On_The_Reef_0048_LO-RES.jpg","https://wp.andtradition.com/wp-content/uploads/2025/05/ATD_Retail_2025_Thorvald-SC95_Momento-JH38_Collect-SC78_Thorvald-SC96-1200x1200.jpg","https://www.santacole.com/wp-content/uploads/2026/05/design_editions.jpg","https://www.santacole.com/wp-content/uploads/2026/05/santacole-projects-600x700.jpg","https://delightfull.eu/blog/wp-content/uploads/2016/04/delightfull_botti_01.jpg","https://www.viuvalamego.com/images/thumb.jpg","https://www.viuvalamego.com/xms/img/900x/526ca/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9obFVoQXBoL2huS1otTVpzLlRNS01KWnN2Wm5HdVNtc2ZNdURac1haM1NyanZaSnVTRnN2WkptanM2dHp0ZGty.webp","https://www.viuvalamego.com/xms/img/1500x/0d411/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9obFVoQXBoL2huS1otTVpzLlRNS01KWnN2Wm5HdVNtc2ZNdURac1haM1NyanZaSnVTRnN2WkptanM2dHp0ZGty.webp","https://www.viuvalamego.com/xms/img/900x/7eba0/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9QdUYwU0o4TVpKL0JCaGguLkFoc1VodnNQMlg5d2dCcGhnczE0NjF0ZGty.webp","https://www.viuvalamego.com/xms/img/1500x/b7303/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9QdUYwU0o4TVpKL0JCaGguLkFoc1VodnNQMlg5d2dCcGhnczE0NjF0ZGty.webp","https://www.viuvalamego.com/xms/img/900x/2813c/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS96eXROWkRNRlJaajFOam43dXJaRi9hTUVaMWZNU01uWjFOWkRNRlJLajEtUzFOam43dXJaRnR6dGRrcg.webp","https://www.viuvalamego.com/xms/img/1500x/eaf9b/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS96eXROWkRNRlJaajFOam43dXJaRi9hTUVaMWZNU01uWjFOWkRNRlJLajEtUzFOam43dXJaRnR6dGRrcg.webp","https://www.viuvalamego.com/xms/img/900x/69418/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS96Vnp0c2gtLXN4dVNGc3dfTi5zLmFoQmgvaEFBc3gyd1hzMXN4LmIuc3hwZ2hYczFzaHNXaGd3WGhzMXN5enR6dGRrcg.webp","https://www.viuvalamego.com/xms/img/1500x/d1831/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS96Vnp0c2gtLXN4dVNGc3dfTi5zLmFoQmgvaEFBc3gyd1hzMXN4LmIuc3hwZ2hYczFzaHNXaGd3WGhzMXN5enR6dGRrcg.webp","https://www.viuvalamego.com/xms/img/900x/7ef0b/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9MNXRXZ0tJMi5wc2htTVovZy5maGEvc3ZQc1Y0TDZ0enRka3I.webp","https://www.viuvalamego.com/xms/img/1500x/0a9cd/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9MNXRXZ0tJMi5wc2htTVovZy5maGEvc3ZQc1Y0TDZ0enRka3I.webp","https://www.viuvalamego.com/xms/img/900x/6c993/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS96bzV0YVMtU3N3QU5zcHAvYVMtU3N3QU5zcHAxaEZTZFpKLW5qMWhuWkRTSloxWE8xTmJ0enRka3I.webp","https://www.viuvalamego.com/xms/img/1500x/8f8d5/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9sU203WnVuWko3U3NOam43dXJaRk1aL1BaRk1aMUxxdHp0ZGty.webp","https://www.viuvalamego.com/xms/img/1500x/b9269/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS93N1NGMWgtSlpKMWh1LU03am5NdTMxWHUzWjFobkZTbTFrUmo3ajFLblMtTTdtMURNSzdqTW5TMS1NMW5qbVoxaG5GU20xeGwxNHk0ei93N1NGMWgtSlpKMWgyQXBiLmxwMnYxWDJ2aDFobFh3YTFrUmo3ajFLblMtTTdtMURNSzdqTW5TMS1NMW5qbVpzNHk0ejF4bDF5NHRka3I.webp","https://www.viuvalamego.com/xms/img/1900x/5c291/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9WcXRlajdTRjFibk1aSlovNDR5Vnp5czduTVpKWnNSanVtU3NveUxzWVMwdHp0ZGty.webp","https://www.viuvalamego.com/xms/img/1500x/a9318/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9RNHR2UzduanMtU3NYTW0walpzd203WktaanMtanNoblNTTW5qL3pTTFE0NFEwMW96TG8xNjR6VDFRMDBxMVNRcVQwVG82S1N5NXR6dGRrcg.webp","https://www.viuvalamego.com/xms/img/1500x/8e431/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS96NjR0VVptWnMtam1zVWpublNNam0veXk0cXR6dGRrcg.webp"]
+          urls=["https://wp.andtradition.com/wp-content/uploads/2026/12/2025.06.12_Kaipuu_On_The_Reef_0049_LO-RES.jpg","https://wp.andtradition.com/wp-content/uploads/2026/12/2025.06.12_Kaipuu_On_The_Reef_0049_LO-RES-e1796809885650.jpg","https://www.santacole.com/wp-content/uploads/2026/05/design_editions.jpg","https://www.santacole.com/wp-content/uploads/2026/05/santacole-projects-600x700.jpg","https://delightfull.eu/blog/wp-content/uploads/2016/04/delightfull_botti_01.jpg","https://www.viuvalamego.com/xms/img/1500x/8f8d5/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9sU203WnVuWko3U3NOam43dXJaRk1aL1BaRk1aMUxxdHp0ZGty.webp","https://www.viuvalamego.com/xms/img/1500x/b9269/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS93N1NGMWgtSlpKMWh1LU03am5NdTMxWHUzWjFobkZTbTFrUmo3ajFLblMtTTdtMURNSzdqTW5TMS1NMW5qbVoxaG5GU20xeGwxNHk0ei93N1NGMWgtSlpKMWgyQXBiLmxwMnYxWDJ2aDFobFh3YTFrUmo3ajFLblMtTTdtMURNSzdqTW5TMS1NMW5qbVpzNHk0ejF4bDF5NHRka3I.webp","https://www.viuvalamego.com/xms/img/1900x/5c291/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9WcXRlajdTRjFibk1aSlovNDR5Vnp5czduTVpKWnNSanVtU3NveUxzWVMwdHp0ZGty.webp","https://www.viuvalamego.com/xms/img/1500x/a9318/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS9RNHR2UzduanMtU3NYTW0walpzd203WktaanMtanNoblNTTW5qL3pTTFE0NFEwMW96TG8xNjR6VDFRMDBxMVNRcVQwVG82S1N5NXR6dGRrcg.webp","https://www.viuvalamego.com/xms/img/1500x/8e431/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS96NjR0VVptWnMtam1zVWpublNNam0veXk0cXR6dGRrcg.webp","https://www.viuvalamego.com/xms/img/1500x/2297b/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS96Nkx0c1BaRmsvUFpGa3NnakRac2FTLVNzaFJTSlNaUnR6dGRrcg.webp","https://www.viuvalamego.com/xms/img/1500x/f5c6d/cT05MCZmPXdlYnAmZmx0cltdPQ/L08zbS8tME0zWnJTbS95NnNrbmpkUzdqbS96NnF0c2VqN1NGc1V1bk1qczlqWkRNbTdaL2VVdW5NajlqWkRNbTdaMTRRdHp0ZGty.webp"]
           
           sheet=Image.new("RGB",(800,800),"#888")
+          from playwright.sync_api import sync_playwright
           def convert(it):
            i,url=it
            if not url:return
            try:
-            r=requests.get(url,timeout=22,stream=True)
-            print("RESP",i,r.status_code,r.headers.get('Content-Length'),r.headers.get("Content-Type"))
-            im=ImageOps.exif_transpose(Image.open(io.BytesIO(r.raw.read(14000000,decode_content=True)))).convert("RGB")
+            data=images[i]
+            im=ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
             w=min(im.width,int(im.height*1.6),920)
             out=ImageOps.fit(im,(w,round(w*0.625)),method=Image.Resampling.LANCZOS)
             sheet.paste(out.resize((160,100)),(i%5*160,i//5*100))
@@ -33,7 +33,20 @@ jobs:
             print('SIZE',i,w,len(data))
             for j in range(0,len(data),7000):print("PHOTO",i,j,data[j:j+7000])
            except Exception as e:print('ERR',i,str(e)[:120])
-          with cf.ThreadPoolExecutor(6) as ex:list(ex.map(convert,enumerate(urls)))
+          images={}
+          with sync_playwright() as p:
+           browser=p.chromium.launch(channel="chrome")
+           for i,url in enumerate(urls):
+            page=browser.new_page()
+            try:
+             res=page.goto(url,wait_until='domcontentloaded',timeout=12000)
+             print('RESP',i,res.status,res.headers.get('content-type'),page.title()[:60])
+             if res.ok and res.headers.get('content-type','').startswith('image'):
+              images[i]=res.body()
+              convert((i,url))
+            except Exception as e:print("FAIL",i,str(e)[:100])
+            page.close()
+           browser.close()
           
           b=io.BytesIO()
           sheet.save(b,"JPEG",quality=75)
