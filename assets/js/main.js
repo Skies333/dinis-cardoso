@@ -168,54 +168,105 @@
     });
   }
 
-  // Education timeline: scrolling travels through the years (click also works)
-  var tys = Array.prototype.slice.call(document.querySelectorAll('.tl-y'));
-  if (tys.length) {
-    var rows = document.querySelectorAll('.journey li[data-y]');
-    var list = document.querySelector('.journey');
-    var tl = document.querySelector('.tl');
-    var wrapS = document.querySelector('.tl-scroll');
-    var stickS = document.querySelector('.tl-sticky');
-    var cur = -1;
-    var setYear = function (i) {
-      if (i === cur) return; cur = i;
-      var yr = tys[i].getAttribute('data-y');
-      tys.forEach(function (o, k) {
-        o.classList.toggle('on', k === i); o.classList.toggle('past', k < i);
-        o.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+  // Education timeline: follow the scroll position or jump directly to a year.
+  var timelineWrap = document.querySelector('.tl-scroll');
+  if (timelineWrap) {
+    var timelineSticky = timelineWrap.querySelector('.tl-sticky');
+    var yearNav = timelineWrap.querySelector('.tl');
+    var yearButtons = yearNav.querySelectorAll('.tl-y');
+    var yearMarkers = Array.from(yearNav.querySelectorAll('.tl-y, .tl-y span, .tl-end'));
+    var yearList = timelineWrap.querySelector('.journey');
+    var yearRows = yearList.querySelectorAll('li[data-y]');
+    var progressLine = document.createElement('span');
+    progressLine.className = 'tl-progress';
+    progressLine.setAttribute('aria-hidden', 'true');
+    yearNav.prepend(progressLine);
+    timelineWrap.style.setProperty('--tl-years', yearButtons.length);
+
+    var activeYear = -1;
+    var yearAnimations = [];
+    var timelineStart = 0;
+    var timelineDistance = 0;
+    var timelineFrame = 0;
+    var lastProgress = -1;
+
+    var setYear = function (index) {
+      if (index === activeYear) return;
+
+      // Measure only when the year changes. Animate the move and scale without resizing the layout each frame.
+      var animate = activeYear !== -1 && !reduce && typeof yearNav.animate === 'function';
+      var before = animate ? yearMarkers.map(function (marker) { return marker.getBoundingClientRect(); }) : [];
+      yearAnimations.forEach(function (animation) { animation.cancel(); });
+      yearAnimations = [];
+
+      activeYear = index;
+      var year = yearButtons[index].dataset.y;
+      yearButtons.forEach(function (button, i) {
+        button.classList.toggle('on', i === index);
+        button.classList.toggle('past', i < index);
+        button.setAttribute('aria-pressed', String(i === index));
       });
-      rows.forEach(function (r) { r.classList.toggle('hit', r.getAttribute('data-y') === yr); });
-      if (list) list.classList.add('dim');
+      yearRows.forEach(function (row) { row.classList.toggle('hit', row.dataset.y === year); });
+
+      if (!animate) return;
+      var after = yearMarkers.map(function (marker) { return marker.getBoundingClientRect(); });
+      yearMarkers.forEach(function (marker, i) {
+        var label = marker.matches('.tl-y span');
+        var shift = label ? 0 : before[i].left - after[i].left;
+        var scale = label && after[i].height > 0 ? before[i].height / after[i].height : 1;
+        if (Math.abs(shift) < 0.5 && Math.abs(scale - 1) < 0.01) return;
+        yearAnimations.push(marker.animate(
+          [{ transform: 'translateX(' + shift + 'px) scale(' + scale + ')' }, { transform: 'none' }],
+          { duration: 230, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+        ));
+      });
     };
-    tys.forEach(function (t, i) {
-      t.addEventListener('click', function () {
-        if (wrapS && stickS && getComputedStyle(stickS).position === 'sticky') {
-          var top = wrapS.getBoundingClientRect().top + scrollY - 110;
-          var range = wrapS.offsetHeight - stickS.offsetHeight;
-          var dest = top + range * ((i + 0.5) / tys.length);
-          if (window.__lenis) window.__lenis.scrollTo(dest, { duration: 1.1 }); else scrollTo({ top: dest, behavior: 'smooth' });
-        } else { setYear(i); }
+
+    var updateTimeline = function () {
+      timelineFrame = 0;
+      var progress = activeYear / Math.max(1, yearButtons.length - 1);
+      if (timelineDistance > 0) {
+        progress = Math.max(0, Math.min(1, (scrollY - timelineStart) / timelineDistance));
+        setYear(Math.min(yearButtons.length - 1, Math.floor(progress * yearButtons.length)));
+      }
+      if (progress === lastProgress) return;
+      lastProgress = progress;
+      progressLine.style.transform = 'scaleX(' + progress + ')';
+    };
+    var requestTimelineUpdate = function () {
+      if (!timelineFrame) timelineFrame = requestAnimationFrame(updateTimeline);
+    };
+    var measureTimeline = function () {
+      var stickyStyle = getComputedStyle(timelineSticky);
+      timelineDistance = stickyStyle.position === 'sticky' ? timelineWrap.offsetHeight - timelineSticky.offsetHeight : 0;
+      timelineStart = timelineWrap.getBoundingClientRect().top + scrollY - (parseFloat(stickyStyle.top) || 0);
+      requestTimelineUpdate();
+    };
+
+    yearButtons.forEach(function (button, index) {
+      button.addEventListener('click', function () {
+        setYear(index);
+        if (timelineDistance > 0) {
+          var destination = timelineStart + timelineDistance * ((index + 0.5) / yearButtons.length);
+          scrollTo({ top: destination, behavior: 'instant' });
+        }
+        requestTimelineUpdate();
       });
     });
-    var sizeWrap = function () {
-      if (!wrapS || !stickS) return;
-      if (getComputedStyle(stickS).position !== 'sticky') { wrapS.style.height = ''; return; }
-      wrapS.style.height = (stickS.offsetHeight + tys.length * innerHeight * 0.38) + 'px';
-    };
-    var onScrollTl = function () {
-      if (!wrapS || !stickS || getComputedStyle(stickS).position !== 'sticky') return;
-      var r = wrapS.getBoundingClientRect();
-      var range = wrapS.offsetHeight - stickS.offsetHeight;
-      var p = Math.max(0, Math.min(0.9999, (110 - r.top) / range));
-      if (tl) tl.style.setProperty('--tlp', p.toFixed(4));
-      if (r.top < innerHeight * 0.75) setYear(Math.min(tys.length - 1, Math.floor(p * tys.length)));
-    };
-    sizeWrap();
-    addEventListener('resize', function () { sizeWrap(); onScrollTl(); });
-    addEventListener('load', function () { sizeWrap(); onScrollTl(); });
-    addEventListener('scroll', onScrollTl, { passive: true });
-    setYear(0); if (list) list.classList.remove('dim');
-    onScrollTl();
+
+    yearList.classList.add('dim');
+    setYear(0);
+    measureTimeline();
+    addEventListener('scroll', function () {
+      if (timelineDistance > 0) requestTimelineUpdate();
+    }, { passive: true });
+    addEventListener('resize', measureTimeline);
+    addEventListener('load', measureTimeline);
+    if ('ResizeObserver' in window) {
+      var timelineObserver = new ResizeObserver(measureTimeline);
+      timelineObserver.observe(timelineWrap);
+      timelineObserver.observe(document.body);
+    }
   }
 
   // Liquid-glass nav: a glass pill slides to the active (or hovered) item

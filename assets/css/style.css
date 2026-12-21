@@ -452,16 +452,16 @@ ul.clean{list-style:none;margin:0;padding:0}
 .all-grid.filtered .card.feature .media{aspect-ratio:16/11}
 
 /* ---------- Education timeline (from the original site) ---------- */
-.tl{position:relative;display:flex;align-items:flex-start;gap:clamp(18px,3vw,40px);margin-bottom:clamp(28px,3vw,40px);padding-top:2px}
+.tl{--tl-active-size:clamp(44px,5vw,64px);position:relative;display:flex;align-items:flex-start;gap:clamp(18px,3vw,40px);min-height:calc(var(--tl-active-size) + 28px);margin-bottom:clamp(28px,3vw,40px);padding-top:2px}
 .tl::before{content:"";position:absolute;left:6px;right:0;top:8px;height:1px;background:linear-gradient(90deg,var(--line) 70%,transparent)}
 .tl-y{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:0;border:0;background:none;cursor:pointer;color:var(--muted-2);opacity:calc(1 - var(--i) * .18);transition:opacity .3s,color .3s}
-.tl-y i{width:11px;height:11px;margin:3px 0 0 1px;border-radius:50%;background:#c4c4c4;transition:transform .35s var(--ease),background .3s}
-.tl-y span{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.02em;line-height:1;transition:font-size .45s var(--ease),color .3s}
+.tl-y i{width:11px;height:11px;margin:3px 0 0 1px;border-radius:50%;background:#c4c4c4;transition:transform .23s var(--ease),background-color .23s}
+.tl-y span{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.02em;line-height:1;transform-origin:top left}
 .tl-y:hover{opacity:1;color:var(--ink)}
 .tl-y:hover i{background:var(--ink)}
 .tl-y.on{opacity:1;color:var(--ink)}
 .tl-y.on i{background:var(--blue);transform:scale(1.45)}
-.tl-y.on span{font-size:clamp(44px,5vw,64px);letter-spacing:-.045em}
+.tl-y.on span{font-size:var(--tl-active-size);letter-spacing:-.045em}
 .tl-end{padding-top:3px;opacity:.35}
 .tl-end i{display:block;width:11px;height:11px;border-radius:50%;background:#dedede}
 .journey li{transition:opacity .35s,background .35s}
@@ -469,7 +469,7 @@ ul.clean{list-style:none;margin:0;padding:0}
 .journey.dim li.hit{opacity:1}
 .journey li.hit b{color:var(--ink)}
 .journey li.hit time{color:var(--blue)}
-@media (max-width:700px){.tl{gap:16px}.tl-y span{font-size:15px}}
+@media (max-width:700px){.tl{--tl-active-size:clamp(35px,11vw,44px);gap:clamp(12px,4vw,16px)}.tl-y span{font-size:15px}}
 
 /* ---------- Contact: social icons only ---------- */
 .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
@@ -641,8 +641,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
 
 /* ---------- Scroll-driven education timeline ---------- */
 .tl-scroll{position:relative}
+.tl-scroll::after{content:"";display:block;height:calc(min(28vh,240px) * var(--tl-years,0))}
 .tl-sticky{position:sticky;top:110px}
-.tl::after{content:"";position:absolute;left:6px;top:8px;height:2px;width:calc((100% - 30px) * var(--tlp,0));max-width:calc(100% - 30px);background:linear-gradient(90deg,var(--blue),#7271ff);border-radius:2px;transition:width .15s linear}
+.tl-progress{position:absolute;left:6px;right:24px;top:8px;height:2px;background:linear-gradient(90deg,var(--blue),#7271ff);border-radius:2px;transform:scaleX(0);transform-origin:left center;pointer-events:none}
 .tl-y.past{opacity:.85;color:var(--muted)}
 .tl-y.past i{background:var(--blue);opacity:.55}
 .journey li{position:relative;transition:opacity .45s var(--ease),transform .45s var(--ease),background .45s}
@@ -657,17 +658,16 @@ html{scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
 @keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(8px);opacity:0}100%{opacity:0}}
 @media (max-width:1000px){.tl-sticky{top:80px}}
 @media (max-width:700px){
-  .tl-sticky{top:76px}
+  .tl-sticky{top:92px}
   .tl-scroll .journey li{grid-template-columns:1fr auto;padding:11px 0}
   .tl-scroll .journey .chip{display:none}
   .tl-scroll .journey time{grid-row:auto;grid-column:auto}
   .tl-scroll .journey b{font-size:15px}
   .tl-scroll>.tl-sticky>p.rv{display:none}
 }
-@media (max-height:640px){.tl-sticky{position:relative;top:0}}
+@media (max-height:640px){.tl-sticky{position:relative;top:0}.tl-scroll::after{display:none}}
 .tl-sticky>h3{font-size:24px;margin-bottom:6px}
 .tl-sticky>p.rv{color:var(--muted);margin-bottom:22px}
-@media (max-width:700px){.tl-sticky{top:92px}}
 
 /* ---------- Smooth scroll (Lenis) + very subtle scrollbar ---------- */
 html.lenis,html.lenis body{height:auto}
@@ -682,31 +682,18 @@ html{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.14) transparent}
 ::-webkit-scrollbar-thumb{background:rgba(0,0,0,.13);border:0;border-radius:999px;background-clip:border-box}
 ::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.28)}
 
-/* ---------- Education focus v2: active entries become a card ---------- */
+/* ---------- Education focus ---------- */
 .tl-scroll .journey{border-top:0}
-.tl-scroll .journey li{margin:0 -16px;padding:16px;border-radius:18px;border:1px solid transparent;border-bottom-color:var(--line);transition:opacity .5s var(--ease),filter .5s var(--ease),transform .5s var(--ease),background .5s var(--ease),border-color .5s,box-shadow .5s var(--ease)}
+.tl-scroll .journey li{margin:0 -16px;padding:16px;border:1px solid transparent;border-bottom-color:var(--line)}
+.js .tl-scroll .journey.in li{transition:opacity .23s var(--ease),transform .23s var(--ease),background-color .23s var(--ease)}
 .tl-scroll .journey li::before{display:none}
-.tl-scroll .journey li b{transition:font-size .4s var(--ease),color .4s}
-.tl-scroll .journey.dim li{opacity:.28;filter:blur(.6px)}
-.js .tl-scroll .journey.in.dim li{opacity:.28}
-.tl-scroll .journey.dim li.hit,.js .tl-scroll .journey.in.dim li.hit{opacity:1;filter:none;transform:scale(1.02);background:linear-gradient(135deg,#f4f4ff,#ffffff 70%);border-color:#dcdcff;box-shadow:0 14px 30px -18px rgba(42,41,255,.45),0 2px 6px -2px rgba(42,41,255,.12)}
-.tl-scroll .journey li.hit b{color:var(--ink);font-size:18px}
-.tl-scroll .journey li.hit time{color:var(--blue);font-size:18px}
-.tl-scroll .journey li.hit + li.hit{margin-top:8px}
-@media (max-width:700px){.tl-scroll .journey li{margin:0 -12px;padding:12px}.tl-scroll .journey li.hit b,.tl-scroll .journey li.hit time{font-size:16px}}
-.tl-scroll .journey li{border-radius:0}.tl-scroll .journey.dim li.hit{border-radius:18px}
+.tl-scroll .journey.dim li,.js .tl-scroll .journey.in.dim li{opacity:.42}
+.tl-scroll .journey.dim li.hit,.js .tl-scroll .journey.in.dim li.hit{opacity:1;transform:none;background:rgba(42,41,255,.045);border-radius:12px}
+.tl-scroll .journey li.hit .chip{background:#e6e6ff;color:var(--blue)}
+@media (max-width:700px){.tl-scroll .journey li{margin:0 -12px;padding:12px}}
 
 /* ---------- Native scroll again (Lenis removed) ---------- */
 html{scroll-behavior:smooth}
-
-/* ---------- Education focus v3: subtle ---------- */
-.tl-scroll .journey.dim li,.js .tl-scroll .journey.in.dim li{opacity:.42;filter:none}
-.tl-scroll .journey.dim li.hit,.js .tl-scroll .journey.in.dim li.hit{opacity:1;transform:none;background:rgba(42,41,255,.045);border-color:transparent;border-bottom-color:var(--line);box-shadow:none;border-radius:12px}
-.tl-scroll .journey li.hit b,.tl-scroll .journey li.hit time{font-size:inherit}
-.tl-scroll .journey li.hit time{font-size:17px}
-.tl-scroll .journey li.hit b{font-size:17px}
-.tl-scroll .journey li.hit + li.hit{margin-top:0}
-.tl-scroll .journey li.hit .chip{background:#e6e6ff;color:var(--blue)}
 
 /* ---------- Scrollbar: never show a dark background ---------- */
 :root{color-scheme:light}
@@ -901,10 +888,10 @@ html{scrollbar-color:rgba(0,0,0,.16) #fff}
 .cv-avail b{white-space:nowrap}
 
 /* ---------- Timeline: dots sit on top of the line ---------- */
-.tl::before,.tl::after{z-index:0}
+.tl::before,.tl-progress{z-index:0}
 .tl-y,.tl-end{position:relative;z-index:1}
 .tl-y{opacity:1}
-.tl-y span{opacity:calc(1 - var(--i) * .18);transition:font-size .45s var(--ease),color .3s,opacity .3s}
+.tl-y span{opacity:calc(1 - var(--i) * .18);transition:opacity .23s var(--ease)}
 .tl-y.on span,.tl-y:hover span{opacity:1}
 .tl-y i{background:#cfcfcf;box-shadow:0 0 0 3px #fff}
 .tl-y.past i{background:#9d9cff;opacity:1}
