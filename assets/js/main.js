@@ -251,8 +251,13 @@
     };
     var measureTimeline = function () {
       var stickyStyle = getComputedStyle(timelineSticky);
-      timelineDistance = stickyStyle.position === 'sticky' ? timelineWrap.offsetHeight - timelineSticky.offsetHeight : 0;
-      timelineStart = timelineWrap.getBoundingClientRect().top + scrollY - (parseFloat(stickyStyle.top) || 0);
+      var stickyTop = parseFloat(stickyStyle.top) || 0;
+      var bottomInset = parseFloat(stickyStyle.getPropertyValue('--safe-area-bottom')) || 0;
+      var contentHeight = timelineSticky.offsetHeight;
+      var fits = stickyTop + contentHeight + bottomInset <= innerHeight;
+      timelineWrap.classList.toggle('compact', !fits);
+      timelineDistance = fits ? Math.max(0, timelineWrap.offsetHeight - contentHeight) : 0;
+      timelineStart = timelineWrap.getBoundingClientRect().top + scrollY - stickyTop;
       requestTimelineUpdate();
     };
 
