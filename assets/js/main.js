@@ -4,13 +4,17 @@
   root.classList.add('js');
   var PT = (root.getAttribute('lang') || '').toLowerCase().indexOf('pt') === 0;
 
-  // Always open pages at the top (unless the link points to a section)
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  var toTop = function () { if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); };
-  toTop();
-  addEventListener('DOMContentLoaded', toTop);
-  addEventListener('load', toTop);
-  addEventListener('pageshow', toTop);
+  // Use native grid restoration unless a project link saved an exact position.
+  var projectGrid = document.querySelector('.home-grid, .all-grid');
+  var hasProjectGridScroll = history.state && typeof history.state.projectGridScroll === 'number';
+  if ('scrollRestoration' in history) history.scrollRestoration = projectGrid && !hasProjectGridScroll ? 'auto' : 'manual';
+  if (!projectGrid) {
+    var toTop = function () { if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); };
+    toTop();
+    addEventListener('DOMContentLoaded', toTop);
+    addEventListener('load', toTop);
+    addEventListener('pageshow', toTop);
+  }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Hero headline: split into words for the rise-in animation
@@ -149,23 +153,32 @@
 
   // Project filters (projects page)
   var fbtns = document.querySelectorAll('.filter[data-f]');
-  if (fbtns.length) {
-    var cards = document.querySelectorAll('.all-grid .card');
+  if (projectGrid && fbtns.length) {
+    var cards = projectGrid.querySelectorAll('.card');
     var empty = document.querySelector('.empty');
+    var filterProjects = function (btn) {
+      var filter = btn.dataset.f, shown = 0;
+      fbtns.forEach(function (item) {
+        item.classList.toggle('on', item === btn);
+        item.setAttribute('aria-pressed', String(item === btn));
+      });
+      cards.forEach(function (card) {
+          var matches = filter === 'all' || (' ' + card.dataset.cat + ' ').includes(' ' + filter + ' ');
+        card.classList.toggle('hide', !matches);
+        if (matches) { shown++; card.classList.add('in'); }
+      });
+      if (empty) empty.hidden = shown > 0;
+      projectGrid.classList.toggle('filtered', filter !== 'all');
+    };
     fbtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var f = btn.getAttribute('data-f'), shown = 0;
-        fbtns.forEach(function (o) { o.classList.toggle('on', o === btn); o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'); });
-        cards.forEach(function (c) {
-          var ok = f === 'all' || (' ' + c.getAttribute('data-cat') + ' ').indexOf(' ' + f + ' ') > -1;
-          c.classList.toggle('hide', !ok);
-          if (ok) { shown++; c.classList.add('in'); }
-        });
-        if (empty) empty.hidden = shown > 0;
-        var grid = document.querySelector('.all-grid');
-        if (grid) grid.classList.toggle('filtered', f !== 'all');
+        filterProjects(btn);
+        history.replaceState(Object.assign({}, history.state, { projectFilter: btn.dataset.f }), '');
       });
     });
+    var savedFilter = history.state && history.state.projectFilter;
+    var savedButton = Array.from(fbtns).find(function (btn) { return btn.dataset.f === savedFilter; });
+    if (savedButton) filterProjects(savedButton);
   }
 
   // Education timeline: follow the scroll position or jump directly to a year.

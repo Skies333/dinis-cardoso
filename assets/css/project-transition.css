@@ -1,0 +1,60 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.js.project-cover-arrival body {
+  animation: none;
+}
+
+.js.project-cover-arrival .p-hero .rv,
+.js.project-cover-arrival .p-hero .split .sw > span,
+.js.project-cover-arrival .p-cover.rv {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition: none;
+}
+
+.js .card .media > img.project-cover-shared,
+.js .p-cover img.project-cover-shared {
+  transform: none;
+  transition: none;
+}
+
+.project-cover-shared {
+  view-transition-name: project-cover;
+}
+
+::view-transition-group(root) {
+  animation-duration: 200ms;
+}
+
+::view-transition-group(project-cover) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+  border-radius: 26px;
+  overflow: clip;
+}
+
+::view-transition-old(project-cover),
+::view-transition-new(project-cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(project-cover) {
+  animation: none;
+}
+
+::view-transition-new(project-cover) {
+  animation: project-cover-reveal 420ms ease both;
+}
+
+@keyframes project-cover-reveal {
+  0%, 34% { opacity: 0; }
+  100% { opacity: 1; }
+}

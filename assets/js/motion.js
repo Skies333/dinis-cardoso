@@ -107,6 +107,8 @@
     if (!href || href.charAt(0) === '#' || /^(mailto|tel|https?):/i.test(href)) return;
     var url = new URL(a.href, location.href);
     if (url.pathname === location.pathname && url.hash) return;
+    if (document.documentElement.classList.contains('project-cover-enabled') &&
+        a.matches('.home-grid a.card, .all-grid a.card')) return;
     e.preventDefault();
     document.body.classList.add('leaving');
     setTimeout(function () { location.href = a.href; }, 300);
