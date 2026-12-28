@@ -1612,11 +1612,26 @@ html{scrollbar-color:rgba(0,0,0,.16) #fff}
 /* contact form states */
 .form .btn[disabled]{cursor:default}
 .form.sending .btn{opacity:.8}
-.form.sending .btn::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite;vertical-align:-2px}
+.form.sending .btn::before{content:"";position:static;background:none;display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.form.sent .btn{background:#17a34a;border-color:#17a34a}
+.form.sent .btn{background:#117842;gap:8px}
+.form.sent .btn::before,.form.sent .btn::after{content:none}
+.form.sent .btn svg{width:20px;height:20px;overflow:visible}
+.form.sent .sent-plane{opacity:0}
 .form-note{min-height:1.2em;margin-top:10px;font-size:14px;color:var(--muted)}
-.form.sent .form-note{color:#17a34a}
+.form.sent .form-note{color:#117842}
+@media (prefers-reduced-motion:no-preference){
+  .form.sent .sent-plane{animation:contact-flight .38s cubic-bezier(.45,0,.7,.4) both}
+  .form.sent .sent-check{stroke-dasharray:1;animation:contact-check .28s var(--ease) .3s both}
+  .form.sent .form-note{animation:contact-thanks .36s var(--ease) .13s both}
+}
+@keyframes contact-flight{
+  0%{opacity:0;transform:translate(-3px,3px)}
+  26%{opacity:1;transform:translate(0,0)}
+  100%{opacity:0;transform:translate(14px,-14px)}
+}
+@keyframes contact-check{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes contact-thanks{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .form.error .form-note{color:#d43c3c}
 .form.error .form-note a{color:inherit;text-decoration:underline}
 

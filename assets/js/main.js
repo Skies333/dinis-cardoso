@@ -8,8 +8,14 @@
   var projectGrid = document.querySelector('.home-grid, .all-grid');
   var hasProjectGridScroll = history.state && typeof history.state.projectGridScroll === 'number';
   if ('scrollRestoration' in history) history.scrollRestoration = projectGrid && !hasProjectGridScroll ? 'auto' : 'manual';
-  if (!projectGrid) {
-    var toTop = function () { if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); };
+  if (!projectGrid && !hasProjectGridScroll) {
+    // A project may itself be the source of a "More projects" navigation.
+    // Leave its position to project-transition.js on a history traversal.
+    var toTop = function () {
+      if (!location.hash && !(history.state && typeof history.state.projectGridScroll === 'number')) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
+    };
     toTop();
     addEventListener('DOMContentLoaded', toTop);
     addEventListener('load', toTop);
@@ -74,19 +80,25 @@
   if (form) {
     var btn = form.querySelector('button[type=submit]'), note = form.querySelector('.form-note');
     var label = btn ? btn.textContent : '';
-    var T = PT ? { sending: 'A enviar…', ok: 'Mensagem enviada!', okNote: 'Obrigado! Respondo-te o mais rápido possível.', err: 'Não foi possível enviar. Tenta de novo ou escreve para ' }
-               : { sending: 'Sending…', ok: 'Message sent!', okNote: 'Thank you! I’ll get back to you as soon as possible.', err: 'Could not send. Try again or write to ' };
+    var T = PT ? { sending: 'A enviar…', ok: 'Mensagem enviada!', okNote: 'Já está a caminho de Lisboa.', err: 'Não foi possível enviar. Tenta de novo ou escreve para ' }
+               : { sending: 'Sending…', ok: 'Message sent!', okNote: 'It’s on its way to Lisbon.', err: 'Could not send. Try again or write to ' };
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      if (form.classList.contains('sending')) return;
+      if (form.classList.contains('sending') || form.classList.contains('sent')) return;
       form.classList.remove('sent', 'error'); form.classList.add('sending');
       if (btn) { btn.disabled = true; btn.textContent = T.sending; }
       if (note) note.textContent = '';
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
-        .then(function () {
+        .then(function (response) {
+          if (response && (response.ok === false || (response.errors && response.errors.length))) throw new Error('Rejected');
           form.classList.remove('sending'); form.classList.add('sent');
-          if (btn) btn.textContent = T.ok;
+          if (btn) {
+            btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path class="sent-plane" d="M21 3 3 10.5l7.5 3L14 21zM10.5 13.5 21 3"/>' +
+              '<path class="sent-check" pathLength="1" d="m4.5 12.5 5 5 10-11"/></svg>';
+            btn.append(T.ok);
+          }
           if (note) note.textContent = T.okNote;
           form.reset();
           setTimeout(function () { form.classList.remove('sent'); if (btn) { btn.disabled = false; btn.textContent = label; } }, 5000);
@@ -309,6 +321,7 @@
     var lastActive = null;
     new MutationObserver(function () { var a = gnav.querySelector('a.active'); if (a !== lastActive) { lastActive = a; place(); } }).observe(gnav, { subtree: true, attributes: true, attributeFilter: ['class'] });
     addEventListener('resize', place);
+    if ('ResizeObserver' in window) new ResizeObserver(place).observe(gnav);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     var home = gnav.querySelector('a.home');
     if (home && home.hasAttribute('data-sec') && scrollY < 200 && !gnav.querySelector('a.active')) home.classList.add('active');

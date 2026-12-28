@@ -58,3 +58,47 @@
   0%, 34% { opacity: 0; }
   100% { opacity: 1; }
 }
+
+/* "More projects": a short sweep through the colours of both covers.
+   Both snapshots are live-sized, so the new page never stretches. */
+@media (prefers-reduced-motion:no-preference) {
+  .project-cut { --cut-time:720ms; }
+  .project-cut::view-transition { pointer-events:none; }
+  .project-cut::view-transition-group(root) { animation-duration:var(--cut-time); }
+  .project-cut::view-transition-image-pair(root), .project-cut-layer {
+    background:
+      linear-gradient(164deg,var(--cut-from) 22%,transparent 47% 54%,var(--cut-to) 78%) 50% 0 / 100% 245% no-repeat,
+      var(--cut-art,none) center / cover no-repeat, var(--ink);
+  }
+  .project-cut::view-transition-image-pair(root) {
+    animation:project-colour var(--cut-time) cubic-bezier(.58,.05,.38,.98) both;
+  }
+  .project-cut::view-transition-old(root), .project-cut::view-transition-new(root) {
+    mix-blend-mode:normal;
+    animation-duration:var(--cut-time);
+    animation-fill-mode:both;
+    animation-timing-function:cubic-bezier(.54,.02,.22,1);
+  }
+  .project-cut::view-transition-old(root) { animation-name:project-out; }
+  .project-cut::view-transition-new(root) { animation-name:project-in; }
+  .project-cut-layer {
+    position:fixed;inset:0;pointer-events:none;z-index:110;
+    animation:project-sweep .54s cubic-bezier(.55,.02,.22,1) both;
+  }
+  @keyframes project-colour {
+    0%,8%{background-position:50% 0,50% 45%}
+    86%,100%{background-position:50% 100%,50% 55%}
+  }
+  @keyframes project-out {
+    0%{clip-path:polygon(0 0,100% 0,100% 100%,0 106%);transform:none}
+    62%,100%{clip-path:polygon(0 0,100% 0,100% 0,0 0);transform:translateY(-4%) scale(1.09)}
+  }
+  @keyframes project-in {
+    0%,32%{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%);transform:translateY(4%) scale(1.035)}
+    100%{clip-path:polygon(0 0,100% -6%,100% 100%,0 100%);transform:none}
+  }
+  @keyframes project-sweep {
+    0%{background-position:50% 0,center;clip-path:polygon(0 0,100% 0,100% 100%,0 106%)}
+    100%{background-position:50% 100%,center;clip-path:polygon(0 0,100% 0,100% -6%,0 0)}
+  }
+}

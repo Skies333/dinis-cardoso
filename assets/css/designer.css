@@ -1,0 +1,124 @@
+/* Two words in the original headline are the switches. No change to its layout. */
+.hero .dc-hotspot{position:relative}
+.dc-word{
+  position:absolute;inset:0;z-index:1;cursor:pointer;border:none;background:transparent;
+  margin:0;padding:0;letter-spacing:normal;color:var(--blue);
+  -webkit-tap-highlight-color:transparent;
+}
+.dc-word svg{
+  position:absolute;width:clamp(17px,.26em,27px);right:-.065em;bottom:-.045em;
+  filter:drop-shadow(0 1px 2px #12128024);
+  transition:transform .35s var(--ease);
+}
+.dc-word::after{
+  position:absolute;bottom:2px;right:4%;content:attr(data-hint);
+  font:600 12px/1.1 var(--body);color:white;white-space:nowrap;letter-spacing:0;
+  background:var(--blue);border-radius:8px 8px 0 8px;padding:7px 10px;
+  opacity:0;transform:translateY(5px) scale(.93);transform-origin:right bottom;
+  transition:transform .22s var(--ease),opacity .18s;pointer-events:none;
+}
+.dc-word:focus-visible::after{opacity:1;transform:none}
+@media (hover:hover) {
+  .dc-word:hover::after{opacity:1;transform:none}
+  .dc-word:hover svg{transform:translate(2px,2px) rotate(-8deg)}
+}
+.dc-design .hero h1 em,.dc-design .hero h1 em span{
+  -webkit-text-fill-color:var(--ink);color:var(--ink);background:none;animation:none;
+}
+.dc-design .dc-concept svg,.dc-design .dc-concept::after{display:none}
+.dc-design .hero [data-dc-exit]{color:var(--blue)}
+.dc-finish::after{right:6%}
+
+/* A quiet drafting grid behind the existing artwork. The guides follow .wrap. */
+.dc-design body{isolation:isolate}
+.dc-design body::before,.dc-design body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  animation:dc-grid-in .32s ease-out both;
+}
+.dc-design body::before{
+  background-color:#f8faff;
+  background-image:linear-gradient(to right,#3654e509 1px,transparent 1px),
+    linear-gradient(to bottom,#3654e509 1px,transparent 1px),
+    radial-gradient(#4052cf29 .85px,transparent 1px);
+  background-size:24px 24px,24px 24px,24px 24px;
+  background-position:50% 0,50% 0,calc(50% + 12.5px) 12.5px;
+}
+.dc-design body::after{
+  margin-inline:auto;max-width:var(--max);
+  left:max(var(--pad),var(--safe-area-left),calc((100% - var(--max)) / 2 + var(--pad)));
+  right:max(var(--pad),var(--safe-area-right),calc((100% - var(--max)) / 2 + var(--pad)));
+  border-inline:1px dashed #2a29ff47;
+}
+.dc-design [data-dc-layer]{outline:1px dashed #4246f245;outline-offset:3px}
+.dc-design [data-dc-layer]:focus-visible{outline:2px solid var(--blue)}
+.dc-design .badge .bezel{transform:none!important}
+.dc-design .badge{animation-play-state:running,paused;transform:none!important}
+.dc-design .badge-wrap{translate:none!important}
+.dc-design .hero-sub,.dc-design .hero-loc,.dc-design .kicker{color:#5d6275}
+.dc-design .dc-annotated{position:relative}
+.dc-note{
+  display:none;position:absolute;right:1%;bottom:calc(100% + 18px);z-index:2;
+  flex-wrap:nowrap;align-items:center;gap:6px;max-width:100%;
+  color:var(--blue);font:600 clamp(20px,2vw,27px)/1.08 'Caveat',cursive;
+  transform:rotate(-4deg);letter-spacing:0;white-space:nowrap;pointer-events:none;user-select:none;
+}
+.dc-design .dc-note{display:flex;animation:dc-ink-in .48s .12s both}
+.dc-note svg{width:1.55em;margin-bottom:-.6em}
+.dc-note path{stroke-dasharray:1;animation:dc-sketch .45s .26s both}
+.dc-design .section-head .dc-note{bottom:15%;right:3%}
+.dc-design .about-grid .dc-note,.dc-design .contact .dc-note{bottom:calc(100% + 23px)}
+.dc-frame{
+  position:fixed;z-index:29;left:0;top:0;pointer-events:none;user-select:none;
+  border:1.5px solid var(--blue);animation:dc-grid-in .2s ease-out both;
+}
+.dc-frame i{position:absolute;width:8px;height:8px;border:1.5px solid var(--blue);background:#fff}
+.dc-frame i:nth-child(1){left:-4px;top:-4px}
+.dc-frame i:nth-child(2){right:-4px;top:-4px}
+.dc-frame i:nth-child(3){left:-4px;bottom:-4px}
+.dc-frame i:nth-child(4){right:-4px;bottom:-4px}
+.dc-frame span{
+  position:absolute;font:500 11px/1.1 var(--body);padding:4px 7px;
+  color:#fff;background:var(--blue);white-space:nowrap;letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
+}
+.dc-type{left:6px;bottom:100%;border-radius:4px 4px 0 0}
+.dc-size{top:calc(100% + 5px);left:50%;transform:translateX(-50%);border-radius:5px}
+.dc-dock{
+  position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:5px 6px 5px 14px;
+  color:#fff;background:#1a1b29;border:1px solid #ffffff47;border-radius:99px;
+  cursor:pointer;font:600 14px/1 var(--display);letter-spacing:-.01em;white-space:nowrap;
+  animation:dc-dock-in .34s var(--ease) both;
+}
+.dc-dock svg{width:18px;height:18px;color:#b1bbff}
+.dc-dock span{display:grid;place-items:center;margin-left:4px;width:30px;height:30px;border-radius:50%;background:#ffffff24;font:400 21px/1 var(--body)}
+.dc-dock:hover span{background:var(--blue)}
+@keyframes dc-dock-in{from{transform:scale(.94);opacity:0}}
+@keyframes dc-grid-in{from{opacity:0}to{opacity:1}}
+@keyframes dc-ink-in{from{opacity:0;translate:0 4px}to{opacity:1;translate:none}}
+@keyframes dc-sketch{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:1000px){
+  .dc-design .section-head .dc-note{bottom:calc(100% + 18px);right:0}
+  .dc-design .hero .dc-note{bottom:calc(100% + 13px);font-size:20px}
+  .dc-design .hero-grid{row-gap:60px}
+}
+@media(max-width:700px){
+  .dc-design .dc-note{font-size:19px}
+  .dc-design .dc-frame span{font-size:10px}
+  .dc-design .hero .dc-note{font-size:18px}
+  .dc-design .dc-type{left:4px}
+  .dc-dock{font-size:13px;gap:6px;padding-left:12px;height:38px}
+}
+@media(max-width:550px){
+  .dc-dock{font-size:0;gap:0;justify-content:center;flex:none;width:38px;padding:0;background:var(--blue)}
+  .dc-dock svg{display:none}
+  .dc-dock span{margin:0;background:none}
+  .dc-design .nav a,.dc-design .nav a.cta{padding:0 8px}
+}
+@media(max-width:370px){
+  .dc-design .nav a,.dc-design .nav a.cta{padding:0 5px;font-size:12px}
+  .dc-design .hero .dc-note svg{display:none}
+}
+@media print{
+  .dc-frame,.dc-note,.dc-dock,.dc-word,.dc-design body::before,.dc-design body::after{display:none!important}
+  .dc-design [data-dc-layer]{outline:none}
+}
