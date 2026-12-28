@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="253" viewBox="0 0 260 253" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="lime" x2=".12" y2="1">
+      <stop stop-color="#b3eb39"/>
+      <stop offset=".138" stop-color="#b9ef3d"/>
+      <stop offset=".18" stop-color="#c5f65b"/>
+      <stop offset=".45" stop-color="#d0fa70"/>
+      <stop offset=".8" stop-color="#c5f563"/>
+      <stop offset="1" stop-color="#b9eb48"/>
+    </linearGradient>
+    <linearGradient id="curve" x2="1" y2=".025">
+      <stop stop-color="#789f0c" stop-opacity=".11"/>
+      <stop offset=".13" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".75" stop-color="#fff" stop-opacity=".03"/>
+      <stop offset=".93" stop-color="#fff" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#759a11" stop-opacity=".1"/>
+    </linearGradient>
+    <filter id="fibres" x="0" y="0" width="100%" height="100%">
+      <feTurbulence baseFrequency=".78" numOctaves="3" type="fractalNoise" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <path id="page" d="M1 0H249C247 79 242 156 259 241Q167 247 8 250C-1 178 1 77 1 0Z"/>
+  </defs>
+  <use href="#page" transform="translate(0 1)" fill="#8caf29"/>
+  <use href="#page" fill="url(#lime)"/>
+  <use href="#page" fill="url(#curve)"/>
+  <path d="M1 0H249L248 33Q128 37 1 34Z" fill="#9dcf1a" opacity=".19"/>
+  <path d="M1 0H249V240H8Z" opacity=".105" filter="url(#fibres)" style="mix-blend-mode:soft-light"/>
+  <path d="M8 249Q166 246 258 240" fill="none" stroke="#f6ffcf" stroke-opacity=".55"/>
+</svg>
