@@ -1,0 +1,201 @@
+/* Palácio Nacional da Ajuda — six instant prints on the page. */
+.instant-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(6px,1vw,12px) 1.1%;
+  width:min(94%,880px);
+  margin:2% auto;
+  isolation:isolate;
+  scroll-margin-block-start:clamp(88px,10vw,112px);
+}
+.instant-link {
+  position:relative;
+  cursor:zoom-in;
+  transform:translate(var(--x),var(--y)) rotate(var(--angle));
+  transition:transform .48s var(--ease);
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.instant-link:nth-child(1) {--angle:-7deg; --x:0%;  --y:3%; --order:0}
+.instant-link:nth-child(2) {--angle:2.5deg;--x:-2%; --y:-2%;--order:1;z-index:2}
+.instant-link:nth-child(3) {--angle:8deg;  --x:-3%; --y:3%; --order:2}
+.instant-link:nth-child(4) {--angle:5deg;  --x:2%;  --y:1%; --order:3;z-index:3}
+.instant-link:nth-child(5) {--angle:-6deg; --x:3%;  --y:3%; --order:4;z-index:4}
+.instant-link:nth-child(6) {--angle:2deg;  --x:4%;  --y:-3%;--order:5;z-index:1}
+
+.instant-print {
+  display:block;
+  position:relative;
+  width:100%;
+  aspect-ratio:88/107;
+  container-type:inline-size;
+  border-radius:1.5px;
+  background:linear-gradient(125deg,#fffefa,#f8f6f0 63%,#fdfcf8);
+  box-shadow:inset 0 0 0 1px #fff9,0 1px 1px #72655440,0 3px 6px -2px #33271632,
+             2px 9px 16px -6px #30261533,5px 22px 40px -18px #24190629;
+  transition:box-shadow .45s var(--ease);
+  user-select:none;
+}
+.instant-print::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='138' height='138'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23t)' opacity='.16' d='M0 0H138V138H0z'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+  pointer-events:none;
+}
+.instant-photo {
+  position:absolute;
+  top:4.65%;
+  left:5.7%;
+  width:88.6%;
+  aspect-ratio:1;
+  overflow:hidden;
+  border-radius:1.1%;
+  background:#262321;
+  isolation:isolate;
+}
+/* Centre each original photograph in the square aperture. The source files
+   include tilted paper edges and sections of the neighbouring prints. */
+.film-1 {--width:130.5%;--cx:49.6%;--cy:44.8%;--level:5.95deg;--ink-angle:-3deg}
+.film-2 {--width:115.7%;--cx:50%;  --cy:43.4%;--level:0deg;   --ink-angle:1deg}
+.film-3 {--width:132.8%;--cx:50.4%;--cy:47.5%;--level:-7.25deg;--ink-angle:-2.5deg}
+.film-4 {--width:129%;  --cx:50.6%;--cy:44.5%;--level:-5.5deg;--ink-angle:-1.6deg}
+.film-5 {--width:134.2%;--cx:49.6%;--cy:47%;  --level:7.85deg;--ink-angle:1.5deg}
+.film-6 {--width:115.8%;--cx:50%;  --cy:43.4%;--level:0deg;   --ink-angle:-3deg}
+.instant-photo img {
+  position:absolute;
+  top:50%;
+  left:50%;
+  max-width:none;
+  width:var(--width);
+  height:auto;
+  transform-origin:var(--cx) var(--cy);
+  transform:translate(calc(-1 * var(--cx)),calc(-1 * var(--cy))) rotate(var(--level));
+}
+.instant-photo::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  box-shadow:inset 0 1px 2px #0e080b59,inset 0 0 5cqw #32201b29;
+  background:linear-gradient(128deg,#fffeef16,transparent 38%,#b07d5106 82%,#fff5dc0c);
+}
+.instant-note {
+  display:grid;
+  place-items:center;
+  position:absolute;
+  width:100%;
+  bottom:0;
+  height:22.3%;
+  font:600 clamp(14px,9cqw,42px)/1 "Caveat",cursive;
+  letter-spacing:-.02em;
+  color:#26283d;
+  transform:rotate(var(--ink-angle));
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .instant-grid .instant-link:hover {
+    z-index:8;
+    transform:translate(var(--x),calc(var(--y) - 3%)) rotate(0) scale(1.075);
+  }
+  .instant-link:hover .instant-print {
+    box-shadow:inset 0 0 0 1px #fffa,0 2px 3px #43382330,0 14px 30px -7px #30261542,6px 34px 52px -16px #2419063b;
+  }
+}
+.instant-grid .instant-link:focus-visible {z-index:9;outline-offset:5px}
+@media (max-width:680px) {
+  .instant-grid {width:96%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 1.6%;margin-block:5%}
+  .instant-link:nth-child(1) {--angle:-5deg;--x:0%;--y:1%}
+  .instant-link:nth-child(2) {--angle:4deg;--x:0%;--y:-2%}
+  .instant-link:nth-child(3) {--angle:4deg;--x:1%;--y:2%}
+  .instant-link:nth-child(4) {--angle:-6deg;--x:-1%;--y:0%}
+  .instant-link:nth-child(5) {--angle:-5deg;--x:0%;--y:1%}
+  .instant-link:nth-child(6) {--angle:3deg;--x:0%;--y:-2%}
+}
+
+/* Enlarged prints use the same mounts and framing, including on mobile. */
+html:has(.instant-view[open]) {overflow:hidden}
+.instant-view {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  border:none;
+  padding:max(16px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom));
+  background:transparent;
+  color:white;
+  overscroll-behavior:contain;
+}
+.instant-view::backdrop {
+  background:rgba(15,14,18,.86);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+.instant-view[open] {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+}
+.instant-focus {
+  width:min(92vw,600px,calc((100vh - 156px) * .81));
+  width:min(92vw,600px,calc((100dvh - 156px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .81));
+  margin-top:34px;
+  touch-action:pan-y pinch-zoom;
+}
+.instant-view button {
+  touch-action:manipulation;
+  display:grid;
+  place-items:center;
+  border:1px solid #fff3;
+  background:#ffffff0d;
+  border-radius:50%;
+  width:46px;
+  height:46px;
+  cursor:pointer;
+}
+.instant-view button:focus-visible {outline-color:white}
+.instant-view button:hover {background:#fff3}
+.instant-view svg {width:21px;height:21px}
+.instant-close {
+  position:absolute;
+  top:max(14px,env(safe-area-inset-top));
+  right:max(16px,env(safe-area-inset-right));
+}
+.instant-tools {display:flex;align-items:center;gap:16px}
+.instant-count {min-width:50px;text-align:center;font:600 14px/1 var(--display);font-variant-numeric:tabular-nums}
+@media (max-height:510px) and (orientation:landscape) {
+  .instant-focus {margin:0;width:min(56vw,75vh);width:min(56vw,74dvh)}
+  .instant-tools {position:absolute;inset:auto 10% 50%;transform:translateY(50%);justify-content:space-between;pointer-events:none}
+  .instant-tools button {pointer-events:auto}
+  .instant-count {display:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .js .instant-grid.rv {filter:none;transform:none;transition:opacity .25s}
+  .js .instant-grid.in .instant-print {
+    animation:print-settle .75s var(--ease) calc(var(--order) * 95ms) backwards;
+  }
+  .js .instant-grid.in .instant-photo img {
+    animation:film-develop 1.25s ease-out calc(var(--order) * 95ms) backwards;
+  }
+  .instant-focus .instant-print {animation:print-focus .35s var(--ease)}
+  @keyframes print-focus {
+    from {opacity:.55;transform:translateY(6px) rotate(-1.5deg) scale(.96)}
+  }
+  @keyframes print-settle {
+    from {opacity:0;transform:translateY(-18px) rotate(-2.5deg) scale(1.025)}
+    to {opacity:1;transform:none}
+  }
+  @keyframes film-develop {
+    from {opacity:.2;filter:contrast(.6) saturate(.1) brightness(1.5)}
+    to {opacity:1;filter:none}
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  .instant-grid .instant-link:hover {transform:translate(var(--x),var(--y)) rotate(var(--angle))}
+}
