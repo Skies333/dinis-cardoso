@@ -37,7 +37,11 @@
     button.className = 'dc-word ' + className;
     button.setAttribute('aria-label', word.textContent + ' — ' + name);
     button.dataset.hint = name;
-    button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="white" stroke-width="1.6" stroke-linejoin="round"><path d="M3 2 21 13 13 14 9 22Z"/></svg>';
+button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 46 48" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+      '<g stroke="currentColor" stroke-width="2.6"><path d="M4 13H1m6-6L4 4m9-1V.9"/></g>' +
+      '<g stroke="#191842" stroke-width="2.2"><path fill="white" d="M23 39 9 32c-5.8-3.1-3.2-9.9 2.4-8.1l6.5 2L9.2 14c-3.1-4.1 2.1-8.1 5.2-4.6l8.4 9.2c-.2-3.6 3.8-5.4 6.3-2.7 1-3.3 5.5-3.2 7.1-.4 2.2-1.6 4.1-.2 5.5 2.5 3.3 6.6-1.7 12.6-4.3 15.3L25 40Z"/>' +
+      '<path d="m22.8 18.6 2.1 2.6m4.2-5.3 2.1 2.9m5-3.3 1.2 1.9"/>' +
+      '<path fill="currentColor" d="m21 38 17-9 4.1 8.3-17.2 9Z"/></g><circle cx="27" cy="40" r="1.45" fill="white"/></svg>';
     word.classList.add('dc-hotspot');
     word.removeAttribute('aria-hidden');
     word.firstElementChild.setAttribute('aria-hidden', 'true');
@@ -45,6 +49,40 @@
     return button;
   }
   if (hero) {
+    // Position an ink layer over the typeset word. The original advances and line breaks stay intact.
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    for (const word of hero.querySelectorAll('.w')) {
+      const text = word.querySelector('span')?.firstChild;
+      if (!text || text.nodeType !== Node.TEXT_NODE) continue;
+      function wave() {
+        if (calm.matches || word.classList.contains('dc-wave')) return;
+        const origin = word.getBoundingClientRect().left;
+        const range = document.createRange();
+        const layer = document.createElement('b');
+        layer.className = 'dc-glyphs';
+        layer.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < text.length; i++) {
+          range.setStart(text, i);
+          range.setEnd(text, i + 1);
+          const glyph = document.createElement('i');
+          glyph.style.left = (range.getBoundingClientRect().left - origin) + 'px';
+          glyph.style.setProperty('--pos', i);
+          glyph.dataset.letter = text.data[i];
+          layer.append(glyph);
+        }
+        word.append(layer);
+        word.classList.add('dc-wave');
+        const reset = () => {
+          layer.remove();
+          word.classList.remove('dc-wave');
+        };
+        const end = layer.lastElementChild.getAnimations?.()[0];
+        if (end) end.finished.then(reset, reset);
+        else setTimeout(reset, 850);
+      }
+      word.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') wave(); });
+      word.addEventListener('focusin', event => { if (event.target.matches(':focus-visible')) wave(); });
+    }
     const emph = hero.querySelector('.w em');
     if (emph) {
       concept = wordButton(emph.parentElement, modeName, 'dc-concept');

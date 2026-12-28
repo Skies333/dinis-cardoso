@@ -9,7 +9,6 @@
 
   // Both languages share the same project colours and slugs.
   const accents = new Map([
-    ['como-trabalho', '#3939e7'],
     ['dinis-cardoso-brand', '#2a29ff'], ['purpose', '#c4e52f'],
     ['next', '#6630cf'], ['porta4a', '#b69e73'],
     ['pna', '#48555a'], ['vitae', '#b47743'],

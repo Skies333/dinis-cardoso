@@ -1,0 +1,60 @@
+/* Text-free scale and background controls. The original SVG remains at its true size. */
+.logo-proof {
+  grid-column:1/-1;
+  background:#f7f7f9;
+  border:1px solid var(--line);
+  overflow:hidden;
+  border-radius:var(--r-lg);
+  scroll-margin-top:100px;
+}
+.proof-art {
+  display:grid;
+  place-items:center;
+  height:clamp(236px,31vw,410px);
+  background:var(--blue);
+  transition:background .3s;
+}
+.logo-proof .proof-art img {
+  width:128px;
+  height:auto;
+  filter:brightness(0) invert(1);
+  transition:width .38s var(--ease);
+}
+.logo-proof:has(#dc-medium:checked) .proof-art img {width:48px}
+.logo-proof:has(#dc-small:checked) .proof-art img {width:16px}
+.logo-proof:has(#dc-paper:checked) .proof-art {background:#f5f2ea}
+.logo-proof:has(#dc-paper:checked) .proof-art img {filter:none}
+.logo-proof:has(#dc-black:checked) .proof-art {background:var(--ink)}
+
+.proof-choices,.proof-choices [role="radiogroup"] {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.proof-choices {padding:14px;gap:clamp(10px,2.4vw,36px);flex-wrap:wrap}
+.proof-choices label {position:relative;cursor:pointer}
+.proof-choices input {
+  position:absolute;
+  opacity:0;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  cursor:pointer;
+}
+.proof-choices span {display:grid;place-items:center;height:44px;width:44px;border-radius:50%}
+.proof-choices span::before {content:"";height:var(--icon,26px);aspect-ratio:1;border:1px solid #0002;background:var(--tone);border-radius:50%}
+.proof-choices input:checked + span::before {outline:1.75px solid currentColor;outline-offset:3px}
+.proof-choices input:focus-visible + span {outline:2px solid var(--blue);outline-offset:1px}
+.proof-sizes {gap:2px;background:#eaeaec;border-radius:100px;padding:3px}
+.proof-sizes label span::before {background:currentColor;border:0;border-radius:24%}
+.proof-sizes label input:checked + span {background:var(--ink);color:white}
+.proof-sizes label input:checked + span::before {outline:0}
+.proof-sizes label:hover input:not(:checked) + span {background:#fff}
+@media (max-width:380px) {
+  .proof-choices {padding:10px 0;gap:4px}
+  .proof-choices span {width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .logo-proof .proof-art,.logo-proof .proof-art img {transition:none}
+}
