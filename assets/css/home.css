@@ -196,3 +196,8 @@
   .js .postit.in{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){.js .postit{opacity:1;transform:none}}
+
+/* Como trabalho: 8 etapas dentro da pasta */
+.handover summary{padding:14px 0}
+.handover p{margin-bottom:14px}
+@media(min-width:761px){.folder-stage{position:sticky;top:110px}}
