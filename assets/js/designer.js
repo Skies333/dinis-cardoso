@@ -37,11 +37,9 @@
     button.className = 'dc-word ' + className;
     button.setAttribute('aria-label', word.textContent + ' — ' + name);
     button.dataset.hint = name;
-button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 46 48" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
-      '<g stroke="currentColor" stroke-width="2.6"><path d="M4 13H1m6-6L4 4m9-1V.9"/></g>' +
-      '<g stroke="#191842" stroke-width="2.2"><path fill="white" d="M23 39 9 32c-5.8-3.1-3.2-9.9 2.4-8.1l6.5 2L9.2 14c-3.1-4.1 2.1-8.1 5.2-4.6l8.4 9.2c-.2-3.6 3.8-5.4 6.3-2.7 1-3.3 5.5-3.2 7.1-.4 2.2-1.6 4.1-.2 5.5 2.5 3.3 6.6-1.7 12.6-4.3 15.3L25 40Z"/>' +
-      '<path d="m22.8 18.6 2.1 2.6m4.2-5.3 2.1 2.9m5-3.3 1.2 1.9"/>' +
-      '<path fill="currentColor" d="m21 38 17-9 4.1 8.3-17.2 9Z"/></g><circle cx="27" cy="40" r="1.45" fill="white"/></svg>';
+button.innerHTML = '<span class="dc-ptr" aria-hidden="true"><i class="dc-ptr-glass"></i>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke-linejoin="round"><path class="dc-ptr-edge" d="M4.2 2.6 20 10.2 12.4 12.5 9.4 20.6Z"/>' +
+      '<path class="dc-ptr-shine" d="M6 5.6 15.4 10"/></svg></span>';
     word.classList.add('dc-hotspot');
     word.removeAttribute('aria-hidden');
     word.firstElementChild.setAttribute('aria-hidden', 'true');
